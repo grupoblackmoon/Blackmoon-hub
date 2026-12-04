@@ -242,6 +242,51 @@ header::after {
     transform: translateY(-2px);
 }
 
+.store-section {
+    margin-top: 36px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 24px 20px;
+    background: rgba(12, 12, 18, 0.72);
+    text-align: center;
+}
+
+.store-section h2 {
+    margin: 0 0 10px;
+    color: #d3b4eb;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.store-section p {
+    margin: 0 0 18px;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+.store-button {
+    display: inline-block;
+    border: 1px solid rgba(184, 148, 214, 0.6);
+    border-radius: 9px;
+    padding: 13px 24px;
+    color: #fff;
+    background: #6b3fa0;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(184, 148, 214, 0.16);
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.store-button:hover,
+.store-button:focus-visible {
+    background: #7d4bb8;
+    box-shadow: 0 10px 28px rgba(184, 148, 214, 0.28);
+    transform: translateY(-2px);
+}
+
 footer {
     margin-top: 42px;
     color: rgba(255, 255, 255, 0.58);
@@ -321,6 +366,14 @@ footer {
     <a class="buy-button" id="buyButton" href="https://wa.me/5215560693556?text=Hola%2C%20me%20interesa%20el%20PAQUETE%20DE%20BREAS" target="_blank" rel="noopener noreferrer">
         Comprar por WhatsApp&nbsp; ↗
     </a>
+
+    <section class="store-section" aria-label="Tienda Productos Black Moon">
+        <h2>🛒 TIENDA PRODUCTOS BLACK MOON</h2>
+        <p>Compra en línea: brea líquida, brea seca, magnesia y muñecos tejidos a mano, con envío a todo México.</p>
+        <a class="store-button" href="https://productos-blackmoon.myshopify.com" target="_blank" rel="noopener noreferrer">
+            Visitar la tienda&nbsp; ↗
+        </a>
+    </section>
 
     <footer>&copy; Todos Somos Blackmoon · Y... VOLEMOS ALTO</footer>
 </main>
