@@ -3,86 +3,105 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>TetrisMoon -V.1-</title>
+  <title>TetrisMoon -V.1- | #GrupoBlackMoon</title>
   <style>
-    /* -------------------------
-       VARIABLES (fáciles de cambiar)
-       -------------------------*/
     :root{
-      --page-bg:linear-gradient(135deg,#6a00ff,#000,#ff009d 100%);
-      --game-area-bg: linear-gradient(135deg, #0c0121 0%, #4d0ef0 40%, #ff007f 100%);
-      --accent-1: #ff4d6d;
-      --accent-2: #ffd24d;
-      --accent-3: #6bffef;
-      --grid-border: rgba(255,255,255,0.08);
-      --panel-bg: rgba(255,255,255,0.04);
-      --text: #f0f6ff;
-      --muted: rgba(240,246,255,0.7);
-      --block-size: 28px;
+      --page-bg:linear-gradient(135deg,#2b006b,#000 55%,#4d0ef0 100%);
+      --game-area-bg:linear-gradient(160deg,#0c0121 0%,#2b006b 55%,#12002e 100%);
+      --accent-1:#ff4d6d; --accent-2:#ffd24d; --accent-3:#6bffef;
+      --grid-border:rgba(255,255,255,.14); --panel-bg:rgba(255,255,255,.05);
+      --text:#f0f6ff; --muted:rgba(240,246,255,.75); --block-size:28px;
     }
-
     *{box-sizing:border-box}
     html,body{height:100%}
-    body{
-      margin:0;font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
-      background: var(--page-bg);color:var(--text);display:flex;min-height:100vh;flex-direction:column;
-    }
-
-    .wrap{max-width:1200px;margin:20px auto 120px;padding:16px;display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
-    @media (max-width:900px){.wrap{grid-template-columns:1fr;margin:14px}.promo{order:-1}}
-
-    .game-card{background:var(--game-area-bg);border-radius:14px;padding:14px;box-shadow:0 6px 30px rgba(0,0,0,0.45);display:flex;gap:14px;align-items:flex-start;border:1px solid var(--grid-border)}
-
+    body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial;
+      background:var(--page-bg);color:var(--text);display:flex;min-height:100vh;flex-direction:column}
+    /* estrellas cósmicas */
+    body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.8;
+      background-image:radial-gradient(1.5px 1.5px at 12% 22%,#fff,transparent),
+        radial-gradient(1px 1px at 68% 12%,#cdb4ff,transparent),
+        radial-gradient(1.5px 1.5px at 84% 44%,#fff,transparent),
+        radial-gradient(1px 1px at 32% 72%,#9be8ff,transparent),
+        radial-gradient(1.5px 1.5px at 52% 88%,#fff,transparent),
+        radial-gradient(1px 1px at 92% 80%,#ffb3d9,transparent)}
+    .topbar{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;
+      gap:10px;flex-wrap:wrap;max-width:1200px;width:100%;margin:14px auto 0;padding:0 16px}
+    .back-btn,.hashtag{color:var(--text);text-decoration:none;font-weight:700;border:1px solid var(--grid-border);
+      background:rgba(255,255,255,.07);padding:10px 16px;border-radius:999px}
+    .back-btn:hover,.back-btn:focus-visible{background:rgba(139,92,255,.45);outline:2px solid var(--accent-3)}
+    .wrap{position:relative;z-index:1;max-width:1200px;width:100%;margin:14px auto 110px;padding:16px;
+      display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
+    @media (max-width:900px){.wrap{grid-template-columns:1fr;margin:8px auto 110px;padding:10px}.promo{order:2}}
+    .game-card{background:var(--game-area-bg);border-radius:14px;padding:14px;
+      box-shadow:0 6px 30px rgba(0,0,0,.5);display:flex;gap:14px;align-items:flex-start;border:1px solid var(--grid-border)}
+    @media (max-width:640px){.game-card{flex-direction:column;align-items:center}.panel{width:100%!important}}
     .board-wrap{display:flex;flex-direction:column;gap:12px;align-items:center;width:100%}
-    .canvas-outer{background:transparent;padding:8px;border-radius:10px;display:flex;justify-content:center;align-items:center;width:100%}
-    canvas#gameCanvas{background:transparent;display:block;max-width:100%;height:auto;border-radius:8px;touch-action: none}
-
-    .panel{width:260px;background:var(--panel-bg);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;border:1px solid rgba(255,255,255,0.03)}
-    .panel h3{margin:0 0 6px 0;font-size:16px}.stat{font-weight:700;font-size:20px}.muted{color:var(--muted);font-size:13px}
-
-    .touch-controls{display:none;gap:8px}@media (max-width:900px){.touch-controls{display:flex;justify-content:center}}
-    .btn{background:linear-gradient(180deg,rgba(255,255,255,0.06), rgba(255,255,255,0.02));padding:14px;border-radius:14px;border:6px solid rgba(255,255,255,0.06);cursor:pointer}
-    .btn:active{transform:translateY(6px)}.big-btn{padding:19px;border-radius:12px;font-weight:700}
-
-    .promo{background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column;align-items:center;gap:10px;height:fit-content}
+    .canvas-outer{position:relative;padding:8px;border-radius:10px;display:flex;justify-content:center;width:100%}
+    canvas#gameCanvas{display:block;max-width:100%;height:auto;border-radius:8px;touch-action:none;
+      background:rgba(0,0,0,.45);border:1px solid var(--grid-border)}
+    .overlay{position:absolute;inset:8px;display:none;flex-direction:column;gap:10px;align-items:center;justify-content:center;
+      text-align:center;background:rgba(5,0,20,.82);border-radius:8px;padding:16px;z-index:2}
+    .overlay.show{display:flex}
+    .overlay h2{margin:0;font-size:30px}.overlay p{margin:0;color:var(--muted)}
+    .panel{width:260px;background:var(--panel-bg);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;border:1px solid rgba(255,255,255,.06)}
+    .panel h3{margin:0 0 6px;font-size:16px}.stat{font-weight:700;font-size:20px}.muted{color:var(--muted);font-size:13px}
+    #nextCanvas{background:rgba(0,0,0,.4);border:1px solid var(--grid-border);border-radius:8px;align-self:flex-start}
+    .touch-controls{display:none;gap:8px;flex-wrap:wrap;justify-content:center}
+    @media (max-width:900px),(pointer:coarse){.touch-controls{display:flex}}
+    .btn{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03));color:var(--text);
+      padding:14px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.18);cursor:pointer;font-size:16px;
+      touch-action:manipulation;user-select:none;-webkit-user-select:none}
+    .btn:active{transform:translateY(2px)}.btn:focus-visible{outline:2px solid var(--accent-3)}
+    .big-btn{padding:16px 20px;font-weight:700}
+    .promo{background:rgba(255,255,255,.04);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.06);
+      display:flex;flex-direction:column;align-items:center;gap:10px;height:fit-content}
     .promo img{width:100%;height:auto;border-radius:10px;object-fit:cover}
-
+    .promo a{color:var(--accent-3);font-weight:700}
     .hidden-phrases{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
-
-    footer{position:fixed;left:0;right:0;bottom:0; background: linear-gradient(120deg, #0f0f0f 0%, #2b006b 40%, #b300ff 80%, #ff00c8 100%));backdrop-filter: blur(6px);color:var(--muted);padding:12px 18px;display:flex;justify-content:center;align-items:center;gap:16px;border-top:1px solid rgba(255,255,255,0.03)}
-    footer .links{display:flex;gap:16px;flex-wrap:wrap}footer a{color:var(--muted);text-decoration:none;font-weight:600}
-
-    .instructions{font-size:13px;line-height:1.35;color:var(--muted)}
-    .tetris-block{border-radius:6px;box-shadow:0 3px 0 rgba(0,0,0,0.25) inset,0 6px 18px rgba(0,0,0,0.35)}
-    .row{display:flex;gap:8px;align-items:center}
-    input[type="color"],input[type="text"],input[type="number"]{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--text)}
-    label{font-size:12px;color:var(--muted)}.small{font-size:12px}
-
-    .dev-controls{position:fixed;right:12px;bottom:72px;background:rgba(0,0,0,0.45);padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);display:flex;gap:8px;align-items:center}
+    footer{position:fixed;left:0;right:0;bottom:0;z-index:3;
+      background:linear-gradient(120deg,#0f0f0f 0%,#2b006b 40%,#6a00ff 80%,#b300ff 100%);
+      color:var(--muted);padding:12px 18px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;
+      border-top:1px solid rgba(255,255,255,.08)}
+    footer .links{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+    footer a{color:#fff;text-decoration:none;font-weight:600}
+    .instructions{font-size:13px;line-height:1.4;color:var(--muted)}
+    .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    input[type="color"],input[type="text"]{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.3);color:var(--text);width:100%}
+    input[type="color"]{width:auto}
+    label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}.small{font-size:12px}
+    .dev-controls{position:fixed;right:12px;bottom:72px;z-index:4;background:rgba(0,0,0,.55);padding:8px;border-radius:8px;
+      border:1px solid rgba(255,255,255,.1);display:flex;gap:8px;align-items:center}
     .dev-controls.hidden{display:none}
   </style>
 </head>
 <body>
+  <div class="topbar">
+    <a class="back-btn" href="Games List.html">← Volver a juegos</a>
+    <span class="hashtag">#GrupoBlackMoon</span>
+  </div>
   <div class="wrap">
     <div class="game-card" role="application" aria-label="TetrisMoon juego">
       <div class="board-wrap">
-        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center;width:100%">
-          <div style="display:flex;flex-direction:column;gap:6px;align-items:center;width:100%">
-            <div class="canvas-outer">
-              <canvas id="gameCanvas" width="240" height="480" aria-label="tablero tetris"></canvas>
-            </div>
-            <div class="row" style="justify-content:center;gap:10px;width:100%">
-              <button class="btn big-btn" id="startBtn">Iniciar / Pausa</button>
-              <button class="btn" id="saveBtn">Reiniciar</button>
-              <button class="btn" id="dropBtn">Drop Rápido</button>
-            </div>
-            <div class="touch-controls">
-              <button class="btn" id="leftBtn">◀</button>
-              <button class="btn" id="rotateBtn">⟳</button>
-              <button class="btn" id="rightBtn">▶</button>
-              <button class="btn" id="downBtn">▼</button>
-            </div>
+        <div class="canvas-outer">
+          <canvas id="gameCanvas" width="240" height="480" aria-label="tablero tetris"></canvas>
+          <div class="overlay" id="overlay" role="alertdialog" aria-labelledby="overlayTitle">
+            <h2 id="overlayTitle">🌙 TetrisMoon</h2>
+            <p id="overlayText">Pulsa Iniciar para jugar.</p>
+            <button type="button" class="btn big-btn" id="overlayBtn">▶ Iniciar</button>
           </div>
+        </div>
+        <div class="row" style="justify-content:center">
+          <button type="button" class="btn big-btn" id="startBtn">Iniciar / Pausa</button>
+          <button type="button" class="btn" id="saveBtn">Reiniciar</button>
+          <button type="button" class="btn" id="dropBtn">Drop Rápido</button>
+        </div>
+        <div class="touch-controls" aria-label="Controles táctiles">
+          <button type="button" class="btn" id="leftBtn" aria-label="Mover izquierda">◀</button>
+          <button type="button" class="btn" id="rotateBtn" aria-label="Rotar">⟳</button>
+          <button type="button" class="btn" id="rightBtn" aria-label="Mover derecha">▶</button>
+          <button type="button" class="btn" id="downBtn" aria-label="Bajar">▼</button>
+          <button type="button" class="btn" id="hardBtn" aria-label="Caída rápida">⤓</button>
         </div>
       </div>
       <aside class="panel">
@@ -90,47 +109,51 @@
         <div class="muted">Puntuación</div>
         <div class="stat" id="score">0</div>
         <div class="muted small">Líneas: <span id="lines">0</span> • Nivel: <span id="level">1</span></div>
-        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03)">
+        <div class="muted small">Siguiente pieza:</div>
+        <canvas id="nextCanvas" width="96" height="72" aria-label="siguiente pieza"></canvas>
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,.08);width:100%">
         <div class="instructions">
           <strong>Instrucciones:</strong>
           <ul style="margin:6px 0 0 18px;padding:0">
-            <li>Flechas ← → para mover. Flecha ↑ para rotar. Espacio para soltar.</li>
-            <li>En móvil usa los botones táctiles o toca izquierda/derecha del tablero.</li>
+            <li>Flechas ← → para mover. Flecha ↑ para rotar (Z rota al revés), ↓ baja suave y Espacio suelta. P pausa.</li>
+            <li>En móvil usa los botones táctiles (mantén ◀ ▶ ▼ para repetir), desliza sobre el tablero o toca izquierda/derecha; doble toque rota y deslizar hacia abajo suelta la pieza.</li>
             <li>🏆Que lo disfrutes aerealista🥇🏅</li>
           </ul>
         </div>
-        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03)">
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,.08);width:100%">
         <div>
-          <label class="small">Fondo de la página (color o gradiente CSS)</label>
-          <input type="text" id="pageBgInput" Background-image: url('GPO BKM 2.jpg'); />
+          <label class="small" for="pageBgInput">Fondo de la página (color o gradiente CSS)</label>
+          <input type="text" id="pageBgInput" placeholder="p.ej. linear-gradient(135deg,#2b006b,#000)" />
         </div>
         <div>
-          <label class="small">Fondo del área del juego (CSS)</label>
+          <label class="small" for="gameBgInput">Fondo del área del juego (CSS)</label>
           <input type="text" id="gameBgInput" placeholder="p.ej. url('GPO BKM 2.jpg') center/cover, or #071021" />
         </div>
         <div>
-          <label class="small">BLACKMOON GAMES </label>
+          <label class="small" for="promoInput">BLACKMOON GAMES</label>
           <input type="text" id="promoInput" placeholder="Imagen de WhatsApp 2025-11-02 a las 17.12.14_83e6c797.jpg" />
         </div>
         <div class="row">
-          <button class="btn" id="applyStyle">Aplicar</button>
-          <button class="btn" id="resetStyle">Reset</button>
+          <button type="button" class="btn" id="applyStyle">Aplicar</button>
+          <button type="button" class="btn" id="resetStyle">Reset</button>
         </div>
-        <div style="margin-top:6px">
+        <div>
           <label class="small">Tema de colores rápido</label>
-          <div class="row" style="margin-top:6px">
+          <div class="row">
             <input type="color" id="accent1" title="Accent 1" value="#ff4d6d" />
             <input type="color" id="accent2" title="Accent 2" value="#ffd24d" />
             <input type="color" id="accent3" title="Accent 3" value="#6bffef" />
-            <button class="btn" id="applyColors">OK</button>
+            <button type="button" class="btn" id="applyColors">OK</button>
           </div>
         </div>
       </aside>
     </div>
     <aside class="promo" aria-label="Imagen promocional">
-      <h3 style="margin:0">BlackMoon Games </h3>
-      <img id="" src="Imagen de WhatsApp 2025-11-02 a las 17.12.14_83e6c797.jpg" alt="" />
-       <a href="https://charly336.github.io/BLACKMOON-WEB/Games%20List.html" target="_blank">MAS JUEGOS</a>
+      <h3 style="margin:0">BlackMoon Games</h3>
+      <img id="promoImg" src="Imagen de WhatsApp 2025-11-02 a las 17.12.14_83e6c797.jpg" alt="BlackMoon Games"
+           onerror="this.style.display='none'" onload="this.style.display=''" />
+      <a href="Games List.html">MAS JUEGOS</a>
+      <span class="muted">#GrupoBlackMoon</span>
     </aside>
     <div class="hidden-phrases" aria-hidden="true">
       <p>Frase 1: Inspiración en el aire</p>
@@ -140,175 +163,367 @@
   </div>
   <footer>
     <div class="links">
-      <a href="https://www.jotform.com/app/251536021952856" target="_blank">NUESTRA APP</a>
-      <a href="https://open.spotify.com/intl-es/artist/4lF7Q4iXqYQgTGV2rtNteG?si=Ujc7zRYvTTWByMjbt1d6Ww" target="_blank">MUSICA</a>
-      <a href="https://open.spotify.com/show/1Jw4Vem2XkNuCG9pKqHRXy?si=dc36c3a9a8df4a72" target="_blank">PODCAST</a>
-      <a href="https://www.youtube.com/@BikerBlackmoon" target="_blank">MUSICA Y MOTOS</a>
-      <a href="https://charly336.github.io/BLACKMOON-WEB/" target="_blank">NUESTRA PAGINA</a>
+      <a href="Games List.html">← JUEGOS</a>
+      <a href="https://www.jotform.com/app/251536021952856" target="_blank" rel="noopener">NUESTRA APP</a>
+      <a href="https://open.spotify.com/intl-es/artist/4lF7Q4iXqYQgTGV2rtNteG?si=Ujc7zRYvTTWByMjbt1d6Ww" target="_blank" rel="noopener">MUSICA</a>
+      <a href="https://open.spotify.com/show/1Jw4Vem2XkNuCG9pKqHRXy?si=dc36c3a9a8df4a72" target="_blank" rel="noopener">PODCAST</a>
+      <a href="https://www.youtube.com/@BikerBlackmoon" target="_blank" rel="noopener">MUSICA Y MOTOS</a>
+      <a href="https://charly336.github.io/BLACKMOON-WEB/" target="_blank" rel="noopener">NUESTRA PAGINA</a>
+      <span>#GrupoBlackMoon</span>
     </div>
   </footer>
 
   <div id="devControls" class="dev-controls hidden" aria-hidden="true">
-    <button class="btn" id="devFullscreenBtn">Ir Fullscreen</button>
-    <button class="btn" id="devLockOrientBtn">Bloquear Orientación (Portrait)</button>
+    <button type="button" class="btn" id="devFullscreenBtn">Ir Fullscreen</button>
+    <button type="button" class="btn" id="devLockOrientBtn">Bloquear Orientación (Portrait)</button>
   </div>
 
   <script>
-  // Main script now runs after DOM is present to avoid getContext null errors
   document.addEventListener('DOMContentLoaded', ()=>{
     'use strict';
+    const DEV = false;
+    const $ = id => document.getElementById(id);
+    const canvas = $('gameCanvas'), ctx = canvas.getContext('2d');
+    const nextCanvas = $('nextCanvas'), nctx = nextCanvas.getContext('2d');
+    const overlay = $('overlay'), overlayTitle = $('overlayTitle'),
+          overlayText = $('overlayText'), overlayBtn = $('overlayBtn');
+    const startBtn = $('startBtn');
+    const promoImg = $('promoImg');
+    const PROMO_ORIGINAL = promoImg ? promoImg.getAttribute('src') : '';
 
-    // ----------------------
-    // Developer flags
-    // ----------------------
-    const DEV = false; // cambiar a true manualmente si eres el desarrollador
-
-    // prefer to set passive:false only for canvas touch handling; avoid blocking global touchmove here
-    const canvas = document.getElementById('gameCanvas');
-    const ctx = canvas.getContext('2d');
-
-    // Show dev controls if DEV
     if(DEV){
-      const devEl = document.getElementById('devControls');
+      const devEl = $('devControls');
       if(devEl){ devEl.classList.remove('hidden'); devEl.setAttribute('aria-hidden','false'); }
     }
 
-    const COLS = 10; const ROWS = 20;
-
-    // responsive canvas sizing
-    function resizeCanvas(){
-      const containerWidth = Math.min(480, Math.floor(window.innerWidth * 0.92));
-      const block = Math.max(18, Math.floor(containerWidth / COLS));
-      const width = block * COLS; const height = block * ROWS;
-      canvas.width = width; canvas.height = height;
-      document.documentElement.style.setProperty('--block-size', block + 'px');
-      if(typeof board !== 'undefined' && board) draw();
-    }
-    window.addEventListener('resize', resizeCanvas);
-
-    // PIEZAS y colores
+    const COLS = 10, ROWS = 20;
     const SHAPES = [
-      [[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,1,0],[0,1,1]],[[0,1,1],[1,1,0]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]]
+      [[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,1,0],[0,1,1]],
+      [[0,1,1],[1,1,0]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]]
     ];
     const COLORS = ['#00e1ff','#ffd200','#ff4d6d','#6bffef','#8b5cff','#ff8a00','#3eff7f'];
 
-    // estado del juego
-    let board = null; let current = null; let nextPieces = [];
+    let board = null, current = null, nextPieces = [];
     let score = 0, lines = 0, level = 1;
-    let dropCounter = 0, dropInterval = 1000, lastTime = 0, playing = false;
+    let dropCounter = 0, dropInterval = 1000, lastTime = 0;
+    let playing = false, gameOver = false, started = false;
+
+    function resizeCanvas(){
+      // Cabe por ancho Y por alto (antes solo por ancho: en móvil el tablero
+      // podía medir ~960px de alto y quedaba fuera de pantalla).
+      const byWidth = Math.min(420, Math.floor(window.innerWidth * 0.92));
+      const byHeight = Math.floor((window.innerHeight * 0.66) / 2);
+      const width = Math.max(140, Math.min(byWidth, byHeight));
+      const block = Math.max(14, Math.floor(width / COLS));
+      canvas.width = block * COLS; canvas.height = block * ROWS;
+      document.documentElement.style.setProperty('--block-size', block + 'px');
+      draw();
+    }
+    window.addEventListener('resize', resizeCanvas);
 
     function createMatrix(w,h){ const m=[]; for(let y=0;y<h;y++) m.push(new Array(w).fill(0)); return m; }
     function copyMatrix(m){ return m.map(r=>r.slice()); }
-
-    // rotación que devuelve una nueva matriz
     function rotateMatrix(mat, dir){
-      const H = mat.length, W = mat[0].length; const out = Array.from({length:W},()=>Array(H).fill(0));
+      const H = mat.length, W = mat[0].length;
+      const out = Array.from({length:W},()=>Array(H).fill(0));
       for(let y=0;y<H;y++) for(let x=0;x<W;x++) out[x][y]=mat[y][x];
       if(dir>0) out.forEach(r=>r.reverse()); else out.reverse();
       return out;
     }
-
     const KICK_OFFSETS=[{x:0,y:0},{x:1,y:0},{x:-1,y:0},{x:2,y:0},{x:-2,y:0},{x:0,y:-1},{x:0,y:1}];
     const I_KICK_OFFSETS=[{x:0,y:0},{x:1,y:0},{x:-1,y:0},{x:2,y:0},{x:-2,y:0},{x:0,y:-1},{x:0,y:1},{x:3,y:0},{x:-3,y:0}];
 
-    function fillBag(){ const bag=[0,1,2,3,4,5,6]; for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]];} nextPieces = nextPieces.concat(bag); }
-    function newPiece(){ if(nextPieces.length<7) fillBag(); const id = nextPieces.shift(); return {shape: copyMatrix(SHAPES[id]), id, x: Math.floor((COLS - SHAPES[id][0].length)/2), y: -1, rot:0}; }
+    function fillBag(){
+      const bag=[0,1,2,3,4,5,6];
+      for(let i=bag.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [bag[i],bag[j]]=[bag[j],bag[i]]; }
+      nextPieces = nextPieces.concat(bag);
+    }
+    function newPiece(){
+      if(nextPieces.length<7) fillBag();
+      const id = nextPieces.shift();
+      return {shape:copyMatrix(SHAPES[id]), id,
+              x:Math.floor((COLS - SHAPES[id][0].length)/2), y:-1, rot:0};
+    }
+    function collide(bRef, piece){
+      const m = piece.shape;
+      for(let y=0;y<m.length;y++) for(let x=0;x<m[y].length;x++){
+        if(!m[y][x]) continue;
+        const bx=piece.x+x, by=piece.y+y;
+        if(by>=ROWS||bx<0||bx>=COLS) return true;
+        if(by>=0 && bRef[by][bx]) return true;
+      }
+      return false;
+    }
+    function merge(bRef,piece){
+      const m = piece.shape;
+      for(let y=0;y<m.length;y++) for(let x=0;x<m[y].length;x++)
+        if(m[y][x] && piece.y+y>=0) bRef[piece.y+y][piece.x+x]=piece.id+1;
+    }
+    function updateStats(){
+      $('score').textContent = score; $('lines').textContent = lines; $('level').textContent = level;
+    }
+    function lockPiece(){
+      if(!current) return;
+      merge(board,current);
+      let rowCount=0;
+      outer: for(let y=ROWS-1;y>=0;y--){
+        for(let x=0;x<COLS;x++) if(!board[y][x]) continue outer;
+        const row = board.splice(y,1)[0].fill(0);
+        board.unshift(row); y++; rowCount++;
+      }
+      if(rowCount>0){
+        lines += rowCount;
+        score += (rowCount*100)*rowCount;           // fórmula original
+        level = Math.floor(lines/10)+1;
+        dropInterval = Math.max(100, 1000-(level-1)*80);
+        updateStats();
+      }
+    }
+    function showOverlay(title, text, btn){
+      overlayTitle.textContent = title; overlayText.textContent = text; overlayBtn.textContent = btn;
+      overlay.classList.add('show');
+    }
+    function hideOverlay(){ overlay.classList.remove('show'); }
 
-    function collide(bRef, piece){ const m = piece.shape; for(let y=0;y<m.length;y++){ for(let x=0;x<m[y].length;x++){ if(m[y][x]){ const bx=piece.x+x, by=piece.y+y; if(by>=ROWS||bx<0||bx>=COLS) return true; if(by>=0 && bRef[by][bx]) return true; }}} return false; }
-    function merge(bRef,piece){ const m = piece.shape; for(let y=0;y<m.length;y++) for(let x=0;x<m[y].length;x++) if(m[y][x] && piece.y+y>=0) bRef[piece.y+y][piece.x+x]=piece.id+1; }
+    function spawn(){
+      current = newPiece();
+      drawNext();
+      if(collide(board,current)){
+        // Game over real: antes se borraba el tablero en silencio, sin aviso
+        // y sin reiniciar dropInterval ni la bolsa de piezas.
+        gameOver = true; playing = false;
+        startBtn.textContent = 'Jugar de nuevo';
+        showOverlay('🌚 ¡Fin del juego!',
+          'Puntuación: ' + score + ' • Líneas: ' + lines + ' • Nivel: ' + level,
+          '↻ Jugar de nuevo');
+        draw();
+      }
+    }
+    function resetGame(){
+      board = createMatrix(COLS,ROWS); nextPieces = []; current = null;
+      score = 0; lines = 0; level = 1; dropInterval = 1000; dropCounter = 0;
+      gameOver = false; updateStats(); fillBag(); spawn();
+    }
+    function startPause(){
+      if(gameOver || !started){ resetGame(); started = true; playing = true; }
+      else playing = !playing;
+      dropCounter = 0; lastTime = 0;
+      startBtn.textContent = playing ? 'Pausa' : 'Continuar';
+      if(playing) hideOverlay();
+      else showOverlay('⏸ Pausa','Pulsa Continuar para seguir jugando.','▶ Continuar');
+      draw();
+    }
+    const canPlay = () => playing && !gameOver && current;
+    function hardDrop(){
+      if(!canPlay()) return;
+      let cells = 0;
+      while(!collide(board,{...current,y:current.y+1})){ current.y++; cells++; }
+      score += cells*2; updateStats();
+      lockPiece(); spawn(); dropCounter = 0; draw();
+    }
+    function attemptRotate(dir){
+      if(!canPlay()) return false;
+      const rotated = rotateMatrix(current.shape, dir);
+      const offsets = (current.id===0) ? I_KICK_OFFSETS : KICK_OFFSETS;
+      for(const o of offsets){
+        const test = {...current, shape:rotated, x:current.x+o.x, y:current.y+o.y};
+        if(!collide(board,test)){
+          current.shape = rotated; current.x = test.x; current.y = test.y;
+          current.rot = (current.rot + (dir>0?1:3)) % 4;
+          draw(); return true;
+        }
+      }
+      return false;
+    }
+    function playerDrop(manual){
+      if(!canPlay()) return;
+      current.y++;
+      if(collide(board,current)){ current.y--; lockPiece(); spawn(); }
+      else if(manual){ score += 1; updateStats(); }
+      dropCounter = 0; draw();
+    }
+    function playerMove(dir){
+      if(!canPlay()) return;
+      current.x += dir;
+      if(collide(board,current)) current.x -= dir;
+      draw();
+    }
 
-    function lockPiece(){ if(!current) return; merge(board,current); let rowCount=0; outer: for(let y=ROWS-1;y>=0;y--){ for(let x=0;x<COLS;x++) if(!board[y][x]) continue outer; const row = board.splice(y,1)[0].fill(0); board.unshift(row); y++; rowCount++; } if(rowCount>0){ lines+=rowCount; score += (rowCount*100)*rowCount; level = Math.floor(lines/10)+1; dropInterval = Math.max(100,1000-(level-1)*80); document.getElementById('score').textContent = score; document.getElementById('lines').textContent = lines; document.getElementById('level').textContent = level; }}
+    function roundRect(c,x,y,w,h,r){
+      c.beginPath(); c.moveTo(x+r,y);
+      c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r);
+      c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath();
+    }
+    function drawCell(c,x,y,val,bw,bh,ghost){
+      const px=x*bw, py=y*bh;
+      if(val){
+        const col = COLORS[val-1] || '#fff';
+        if(ghost){ c.strokeStyle=col; c.globalAlpha=.45; c.lineWidth=2;
+                   roundRect(c,px+2,py+2,bw-4,bh-4,Math.max(2,bw*0.08)); c.stroke(); c.globalAlpha=1; return; }
+        c.fillStyle=col; roundRect(c,px+1,py+1,bw-2,bh-2,Math.max(2,bw*0.08)); c.fill();
+        c.fillStyle='rgba(255,255,255,0.16)';
+        c.fillRect(px+2,py+2,Math.min(10,bw*0.25),Math.min(12,bh*0.25));
+      } else {
+        c.fillStyle='rgba(255,255,255,0.03)'; c.fillRect(px+0.5,py+0.5,bw-1,bh-1);
+      }
+    }
+    function draw(){
+      if(!board) return;
+      const bw=canvas.width/COLS, bh=canvas.height/ROWS;
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      for(let y=0;y<ROWS;y++) for(let x=0;x<COLS;x++) drawCell(ctx,x,y,board[y][x],bw,bh,false);
+      if(current && !gameOver){
+        // pieza fantasma (dónde va a caer)
+        const ghost = {...current};
+        while(!collide(board,{...ghost,y:ghost.y+1})) ghost.y++;
+        if(ghost.y !== current.y)
+          ghost.shape.forEach((row,y)=>row.forEach((v,x)=>{ if(v) drawCell(ctx,ghost.x+x,ghost.y+y,current.id+1,bw,bh,true); }));
+        current.shape.forEach((row,y)=>row.forEach((v,x)=>{ if(v && current.y+y>=0) drawCell(ctx,current.x+x,current.y+y,current.id+1,bw,bh,false); }));
+      }
+    }
+    function drawNext(){
+      nctx.clearRect(0,0,nextCanvas.width,nextCanvas.height);
+      if(!nextPieces.length) return;
+      const id = nextPieces[0], shape = SHAPES[id], cell = 18;
+      const ox = (nextCanvas.width - shape[0].length*cell)/2;
+      const oy = (nextCanvas.height - shape.length*cell)/2;
+      shape.forEach((row,y)=>row.forEach((v,x)=>{
+        if(v) drawCell(nctx,(ox/cell)+x,(oy/cell)+y,id+1,cell,cell,false);
+      }));
+    }
 
-    function spawn(){ current = newPiece(); if(collide(board,current)){ playing=false; document.getElementById('startBtn').textContent='Iniciar / Pausa'; for(let y=0;y<ROWS;y++) for(let x=0;x<COLS;x++) board[y][x]=0; score=0; lines=0; level=1; document.getElementById('score').textContent=0; document.getElementById('lines').textContent=0; document.getElementById('level').textContent=1; }}
-    function hardDrop(){ if(!current) return; while(!collide(board,{...current,y:current.y+1})) current.y++; lockPiece(); spawn(); }
+    function update(time){
+      requestAnimationFrame(update);
+      if(!lastTime) lastTime = time;
+      // dt acotado: antes, volver de otra pestaña (o la pausa) acumulaba
+      // segundos y la pieza caía de golpe al regresar.
+      const dt = Math.min(50, time - lastTime);
+      lastTime = time;
+      if(playing && !gameOver){
+        dropCounter += dt;
+        if(dropCounter > dropInterval) playerDrop(false);
+      }
+      draw();
+    }
 
-    function attemptRotate(dir){ if(!current) return false; const rotated = rotateMatrix(current.shape, dir); const offsets = (current.id===0)? I_KICK_OFFSETS : KICK_OFFSETS; for(let i=0;i<offsets.length;i++){ const ox=offsets[i].x, oy=offsets[i].y; const test = {...current, shape:rotated, x: current.x+ox, y: current.y+oy}; if(!collide(board,test)){ current.shape = rotated; current.x = test.x; current.y = test.y; current.rot = (current.rot + (dir>0?1:3))%4; return true; }} return false; }
+    // Teclado: preventDefault para que flechas/espacio no hagan scroll ni
+    // activen el botón enfocado; sin repetir hard-drop al mantener espacio.
+    document.addEventListener('keydown', e=>{
+      const tag = (e.target && e.target.tagName) || '';
+      if(tag==='INPUT' || tag==='TEXTAREA' || tag==='SELECT') return;
+      switch(e.code){
+        case 'ArrowLeft':  e.preventDefault(); playerMove(-1); break;
+        case 'ArrowRight': e.preventDefault(); playerMove(1); break;
+        case 'ArrowUp':    e.preventDefault(); if(!e.repeat) attemptRotate(1); break;
+        case 'KeyZ':       if(!e.repeat) attemptRotate(-1); break;
+        case 'ArrowDown':  e.preventDefault(); playerDrop(true); break;
+        case 'Space':      e.preventDefault(); if(!e.repeat) hardDrop(); break;
+        case 'KeyP':       if(started && !gameOver) startPause(); break;
+        case 'Enter':      if(!playing) startPause(); break;
+      }
+    });
 
-    function playerRotate(dir){ attemptRotate(dir); }
-    function playerRotateCCW(){ attemptRotate(-1); }
-    function playerDrop(){ if(!current) return; current.y++; if(collide(board,current)){ current.y--; lockPiece(); spawn(); } dropCounter=0; }
-    function playerMove(dir){ if(!current) return; current.x += dir; if(collide(board,current)) current.x -= dir; }
+    // Botones táctiles con repetición al mantener (antes solo touchstart,
+    // un paso por toque y sin funcionar con ratón).
+    function bindHold(btn, action, repeat){
+      if(!btn) return;
+      let timer=null, delay=null;
+      const stop=()=>{ clearTimeout(delay); clearInterval(timer); timer=delay=null; };
+      btn.addEventListener('pointerdown', e=>{
+        e.preventDefault(); action();
+        if(repeat){ delay=setTimeout(()=>{ timer=setInterval(action,70); },280); }
+      });
+      ['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,stop));
+      btn.addEventListener('click', e=>{ if(e.detail===0) action(); }); // teclado
+    }
+    bindHold($('leftBtn'),  ()=>playerMove(-1), true);
+    bindHold($('rightBtn'), ()=>playerMove(1), true);
+    bindHold($('downBtn'),  ()=>playerDrop(true), true);
+    bindHold($('rotateBtn'),()=>attemptRotate(1), false);
+    bindHold($('hardBtn'),  hardDrop, false);
 
-    function drawCell(x,y,val){ const bw = canvas.width/COLS, bh = canvas.height/ROWS; const px = x*bw, py = y*bh; if(val){ const c = COLORS[val-1]||'#fff'; ctx.fillStyle=c; roundRect(ctx,px+1,py+1,bw-2,bh-2,Math.max(2,bw*0.08)); ctx.fill(); ctx.fillStyle='rgba(255,255,255,0.12)'; ctx.fillRect(px+2,py+2,Math.min(10,bw*0.25),Math.min(12,bh*0.25)); } else { ctx.fillStyle='rgba(255,255,255,0.02)'; ctx.fillRect(px+0.5,py+0.5,bw-1,bh-1); }}
-    function roundRect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+    startBtn.addEventListener('click', startPause);
+    overlayBtn.addEventListener('click', startPause);
+    $('saveBtn').addEventListener('click', ()=>{
+      resetGame(); started = true; playing = true; hideOverlay();
+      startBtn.textContent = 'Pausa'; resizeCanvas();
+    });
+    $('dropBtn').addEventListener('click', hardDrop);
 
-    function draw(){ if(!board) return; ctx.clearRect(0,0,canvas.width,canvas.height); for(let y=0;y<ROWS;y++) for(let x=0;x<COLS;x++) drawCell(x,y,board[y][x]); if(current){ const m=current.shape; for(let y=0;y<m.length;y++) for(let x=0;x<m[y].length;x++) if(m[y][x]) drawCell(current.x+x,current.y+y,current.id+1); }}
-
-    function update(time=0){ const dt = time - lastTime; lastTime = time; dropCounter += dt; if(playing && dropCounter > dropInterval){ if(current) current.y++; if(current && collide(board,current)){ current.y--; lockPiece(); spawn(); } dropCounter = 0; } draw(); requestAnimationFrame(update); }
-
-    // inputs
-    document.addEventListener('keydown', e=>{ if(e.code==='ArrowLeft') playerMove(-1); if(e.code==='ArrowRight') playerMove(1); if(e.code==='ArrowUp') playerRotate(1); if(e.code==='KeyZ') playerRotateCCW(); if(e.code==='ArrowDown') playerDrop(); if(e.code==='Space') hardDrop(); });
-
-    // touch controls: attach handlers safely
-    const leftBtn = document.getElementById('leftBtn'); const rightBtn = document.getElementById('rightBtn'); const rotateBtn = document.getElementById('rotateBtn'); const downBtn = document.getElementById('downBtn');
-    if(leftBtn) leftBtn.addEventListener('touchstart', (e)=>{ e.preventDefault(); playerMove(-1); }, {passive:false});
-    if(rightBtn) rightBtn.addEventListener('touchstart', (e)=>{ e.preventDefault(); playerMove(1); }, {passive:false});
-    if(rotateBtn) rotateBtn.addEventListener('touchstart', (e)=>{ e.preventDefault(); playerRotate(1); }, {passive:false});
-    if(downBtn) downBtn.addEventListener('touchstart', (e)=>{ e.preventDefault(); playerDrop(); }, {passive:false});
-
-    // buttons
-    document.getElementById('startBtn').addEventListener('click', ()=>{ playing = !playing; document.getElementById('startBtn').textContent = playing ? 'Pausa' : 'Iniciar / Pausa'; if(playing && !current) spawn(); });
-    document.getElementById('saveBtn').addEventListener('click', ()=>{ board = createMatrix(COLS,ROWS); nextPieces=[]; current=null; score=0; lines=0; level=1; document.getElementById('score').textContent=0; document.getElementById('lines').textContent=0; document.getElementById('level').textContent=1; playing=false; document.getElementById('startBtn').textContent='Iniciar / Pausa'; resizeCanvas(); });
-    document.getElementById('dropBtn').addEventListener('click', ()=>{ hardDrop(); });
-
-    // canvas pointer handling (tap zones)
-    let lastTap=0;
-    canvas.addEventListener('pointerdown', (ev)=>{
+    // Tablero: toque por zonas (original) + deslizamiento (swipe).
+    let lastTap=0, touchStart=null;
+    canvas.addEventListener('pointerdown', ev=>{
       ev.preventDefault();
-      const rect = canvas.getBoundingClientRect(); const x = ev.clientX - rect.left; const w = rect.width; const now = Date.now();
-      if(now - lastTap < 250) { playerRotate(1); }
-      else { if(x < w*0.4) playerMove(-1); else if(x > w*0.6) playerMove(1); else playerDrop(); }
+      touchStart = {x:ev.clientX, y:ev.clientY, t:Date.now()};
+    });
+    canvas.addEventListener('pointerup', ev=>{
+      if(!touchStart) return;
+      const dx = ev.clientX - touchStart.x, dy = ev.clientY - touchStart.y;
+      touchStart = null;
+      if(Math.abs(dx) > 28 && Math.abs(dx) > Math.abs(dy)){ playerMove(dx>0?1:-1); return; }
+      if(dy > 36){ hardDrop(); return; }
+      if(dy < -36){ attemptRotate(1); return; }
+      const rect = canvas.getBoundingClientRect();
+      const x = ev.clientX - rect.left, now = Date.now();
+      if(now - lastTap < 280) attemptRotate(1);
+      else if(x < rect.width*0.4) playerMove(-1);
+      else if(x > rect.width*0.6) playerMove(1);
+      else playerDrop(true);
       lastTap = now;
     });
+    canvas.addEventListener('touchmove', e=>e.preventDefault(), {passive:false});
 
-    // personalization controls
-    const pageBgInput = document.getElementById('pageBgInput');
-    const gameBgInput = document.getElementById('gameBgInput');
-    const promoInput = document.getElementById('promoInput');
-    const applyStyle = document.getElementById('applyStyle');
-    const resetStyle = document.getElementById('resetStyle');
-    const promoImg = document.getElementById('promoImg');
-
-    pageBgInput.value = getComputedStyle(document.documentElement).getPropertyValue('--page-bg').trim();
-    gameBgInput.value = getComputedStyle(document.documentElement).getPropertyValue('--game-area-bg').trim();
-
-    applyStyle.addEventListener('click', ()=>{
-      const p = pageBgInput.value.trim(); const g = gameBgInput.value.trim(); const pm = promoInput.value.trim();
-      if(p) document.body.style.background = p; else document.body.style.background = '';
-      if(g) document.querySelector('.game-card').style.background = g; else document.querySelector('.game-card').style.background = '';
-      if(pm) promoImg.src = pm; else promoImg.src = '';
-      resizeCanvas();
+    // Pausa automática al cambiar de pestaña
+    document.addEventListener('visibilitychange', ()=>{
+      if(document.hidden && playing && !gameOver) startPause();
     });
 
-    resetStyle.addEventListener('click', ()=>{
-      document.body.style.background = ''; document.querySelector('.game-card').style.background = ''; promoImg.src = '';
+    // Personalización (promoImg ya existe: antes id="" y Aplicar/Reset tronaban)
+    const pageBgInput=$('pageBgInput'), gameBgInput=$('gameBgInput'), promoInput=$('promoInput');
+    pageBgInput.value = getComputedStyle(document.documentElement).getPropertyValue('--page-bg').trim();
+    gameBgInput.value = getComputedStyle(document.documentElement).getPropertyValue('--game-area-bg').trim();
+    $('applyStyle').addEventListener('click', ()=>{
+      const p=pageBgInput.value.trim(), g=gameBgInput.value.trim(), pm=promoInput.value.trim();
+      document.body.style.background = p || '';
+      document.querySelector('.game-card').style.background = g || '';
+      if(promoImg && pm){ promoImg.style.display=''; promoImg.src = pm; }
+      resizeCanvas();
+    });
+    $('resetStyle').addEventListener('click', ()=>{
+      document.body.style.background=''; document.querySelector('.game-card').style.background='';
+      if(promoImg){ promoImg.style.display=''; promoImg.src = PROMO_ORIGINAL; }
+      promoInput.value='';
       pageBgInput.value = getComputedStyle(document.documentElement).getPropertyValue('--page-bg').trim();
       gameBgInput.value = getComputedStyle(document.documentElement).getPropertyValue('--game-area-bg').trim();
       resizeCanvas();
     });
-
-    document.getElementById('applyColors').addEventListener('click', ()=>{
-      const a1 = document.getElementById('accent1').value; const a2 = document.getElementById('accent2').value; const a3 = document.getElementById('accent3').value;
-      document.documentElement.style.setProperty('--accent-1', a1); document.documentElement.style.setProperty('--accent-2', a2); document.documentElement.style.setProperty('--accent-3', a3);
-      COLORS[0]=a3; COLORS[1]=a2; COLORS[2]=a1;
+    $('applyColors').addEventListener('click', ()=>{
+      const a1=$('accent1').value, a2=$('accent2').value, a3=$('accent3').value;
+      document.documentElement.style.setProperty('--accent-1',a1);
+      document.documentElement.style.setProperty('--accent-2',a2);
+      document.documentElement.style.setProperty('--accent-3',a3);
+      COLORS[0]=a3; COLORS[1]=a2; COLORS[2]=a1; draw(); drawNext();
     });
 
-    // developer controls (only when DEV=true)
     if(DEV){
-      const devFsBtn = document.getElementById('devFullscreenBtn');
-      const devLockBtn = document.getElementById('devLockOrientBtn');
-      if(devFsBtn){ devFsBtn.addEventListener('click', async ()=>{ try{ const el=document.documentElement; if(el.requestFullscreen) await el.requestFullscreen(); else if(el.webkitRequestFullscreen) await el.webkitRequestFullscreen(); }catch(err){ alert('No se pudo activar fullscreen: '+(err&&err.message?err.message:err)); }}); }
-      if(devLockBtn){ devLockBtn.addEventListener('click', async ()=>{ try{ if(screen.orientation && screen.orientation.lock) await screen.orientation.lock('portrait'); else alert('Bloqueo no soportado'); }catch(err){ alert('No se pudo bloquear la orientación: '+(err&&err.message?err.message:err)); }}); }
+      const devFsBtn=$('devFullscreenBtn'), devLockBtn=$('devLockOrientBtn');
+      if(devFsBtn) devFsBtn.addEventListener('click', async ()=>{
+        try{ const el=document.documentElement;
+          if(el.requestFullscreen) await el.requestFullscreen();
+          else if(el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
+        }catch(err){ alert('No se pudo activar fullscreen: '+(err&&err.message?err.message:err)); }
+      });
+      if(devLockBtn) devLockBtn.addEventListener('click', async ()=>{
+        try{ if(screen.orientation && screen.orientation.lock) await screen.orientation.lock('portrait');
+             else alert('Bloqueo no soportado'); }
+        catch(err){ alert('No se pudo bloquear la orientación: '+(err&&err.message?err.message:err)); }
+      });
     }
 
-    // initialize
-    board = createMatrix(COLS, ROWS);
-    fillBag(); spawn();
-    resizeCanvas();
-    update();
-
-    // Improve touch experience: prevent page scroll only when interacting with the canvas
-    canvas.addEventListener('touchmove', function(e){ e.preventDefault(); }, {passive:false});
+    board = createMatrix(COLS,ROWS); fillBag(); spawn();
+    resizeCanvas(); updateStats();
+    showOverlay('🌙 TetrisMoon','Pulsa Iniciar para jugar. Flechas, espacio o botones táctiles.','▶ Iniciar');
+    requestAnimationFrame(update);
   });
   </script>
 </body>

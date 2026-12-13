@@ -3,7 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title> ♟️ Aerial Mines ♟️</title>
+  <meta name="description" content="Aerial Mines: buscaminas de danza aérea de Blackmoon Games. Revela casillas seguras y arma tu rutina." />
+  <meta name="theme-color" content="#07070b" />
+  <title>🌑 Aerial Mines — Blackmoon Games</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root{
       --bg1:#06030a; /* very dark */
@@ -14,95 +19,117 @@
       --card: rgba(255,255,255,0.03);
       --accent: linear-gradient(135deg,var(--neon1),#6b21a8);
     }
-    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;}
+    *{box-sizing:border-box;}
+    html,body{margin:0;font-family:'Montserrat',Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;}
     body{
-  background:
-    linear-gradient(180deg, rgba(70,0,90,0.65), rgba(0,0,0,0.35)), /* capa oscura transparente */
-    url("Imagen de WhatsApp 2025-11-02 a las 17.12.14_83e6c797.jpg"); /* tu imagen */
-  
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-
-  color: #e6e6f0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  box-sizing: border-box;
-}
+      min-height:100vh;
+      background:
+        linear-gradient(180deg, rgba(70,0,90,0.65), rgba(0,0,0,0.35)),
+        url("Imagen%20de%20WhatsApp%202025-11-02%20a%20las%2017.12.14_83e6c797.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-color: var(--bg1); /* respaldo si falta la imagen de fondo */
+      color: #e6e6f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 24px 16px 32px;
+      overflow-x: hidden;
+    }
 
     .app{
+      position:relative;
+      z-index:1;
       width:100%;max-width:1100px;background:linear-gradient(180deg,rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-      border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,0.6);overflow:hidden;display:grid;grid-template-columns:340px 1fr;gap:0;
+      border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,0.6);overflow:hidden;display:grid;grid-template-columns:340px minmax(0,1fr);gap:0;
       min-height:620px;
     }
 
     /* Left panel - controls */
     .panel{
       padding:20px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       border-right:1px solid rgba(255,255,255,0.02);
     }
-    h1{margin:0 0 8px 0;font-size:20px;letter-spacing:0.6px}
+    h1{margin:0 0 8px 0;font-family:'Space Grotesk','Montserrat',sans-serif;font-size:20px;letter-spacing:0.6px}
     p.lead{margin:0 0 18px 0;opacity:0.9;font-size:13px}
 
     .controls{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
-    .row{display:flex;gap:8px;align-items:center}
-    select,input[type=number]{background:var(--card);border:1px solid rgba(255,255,255,0.03);padding:8px;border-radius:8px;color:inherit}
-    button{background:var(--neon1);border:none;padding:10px 12px;border-radius:10px;color:#07060a;font-weight:700;cursor:pointer}
-    button.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:inherit}
+    .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    select,input[type=number]{background:var(--card);border:1px solid rgba(255,255,255,0.03);padding:8px;border-radius:8px;color:inherit;font-family:inherit;font-size:16px;min-height:44px;}
+    select option{color:#111;}
+    button{background:var(--neon1);border:none;padding:10px 12px;border-radius:10px;color:#07060a;font-family:inherit;font-weight:700;cursor:pointer;min-height:44px;touch-action:manipulation;}
+    button.ghost{background:transparent;border:1px solid rgba(255,255,255,0.14);color:inherit}
+    button[aria-pressed="true"]{background:var(--neon2);color:#07060a;border-color:transparent;}
 
-    .stats{display:flex;gap:8px;margin-top:8px}
+    .stats{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
     .stat{background:linear-gradient(180deg, rgba(0,0,0,0.16), rgba(255,255,255,0.01));padding:8px;border-radius:8px;min-width:84px;text-align:center}
     .stat b{display:block;font-size:20px}
-    .hint{font-size:12px;opacity:0.85;margin-top:12px}
+    .hint{font-size:12px;opacity:0.85;margin-top:12px;line-height:1.5}
 
     /* Right - game area */
-    .game-wrap{padding:20px;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:flex-start}
-    .board-wrap{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));padding:18px;border-radius:14px;display:flex;flex-direction:column;align-items:center}
+    .game-wrap{padding:20px;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:flex-start;min-width:0}
+    .board-wrap{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));padding:18px;border-radius:14px;display:flex;flex-direction:column;align-items:center;width:100%;max-width:640px}
 
-    .board{display:grid;gap:6px;background:transparent}
-    .cell{width:44px;height:44px;border-radius:8px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.015));display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer;user-select:none;border:1px solid rgba(255,255,255,0.02);box-shadow:inset 0 -6px 12px rgba(0,0,0,0.4)}
-    .cell.small{width:34px;height:34px;border-radius:6px}
+    /* El tablero se encoge con la pantalla: las casillas reparten el ancho
+       disponible en vez de medir 44px fijos (antes 10x10 y 14x14 se salían
+       del celular). */
+    .board{display:grid;gap:6px;background:transparent;width:100%;}
+    .cell{aspect-ratio:1;min-width:0;padding:0;border-radius:8px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.015));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:clamp(12px,3.4vw,17px);color:inherit;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border:1px solid rgba(255,255,255,0.02);box-shadow:inset 0 -6px 12px rgba(0,0,0,0.4);overflow:hidden}
     .cell.revealed{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.005));cursor:default;box-shadow:none}
     .cell.flag{position:relative}
-    .cell.flag::after{content:'⚑';position:absolute;top:6px;right:6px;font-size:14px}
+    .cell.flag::after{content:'⚑';color:#ff6b6b;font-size:clamp(14px,4vw,20px)}
+    .cell img{width:100%;height:100%;object-fit:cover;display:block}
 
     /* numbers neon */
     .n1{color:#9b59ff}
     .n2{color:#6ee7b7}
     .n3{color:#ffd166}
     .n4{color:#ff6b6b}
-    .figure{font-size:11px;opacity:0.9}
 
     /* responsive */
     @media (max-width:880px){
-      .app{grid-template-columns:1fr}
-      .panel{order:2}
+      .app{grid-template-columns:1fr;min-height:0}
+      /* Controles primero: en el celular se elige tamaño antes de jugar. */
+      .panel{border-right:none;border-bottom:1px solid rgba(255,255,255,0.04)}
+      .game-wrap{padding:14px 10px}
+      .board-wrap{padding:12px 8px}
+      .board{gap:4px}
     }
     .cell.mine {
-  background-image: url('GPO BKM 2.jpg');
-  background-size: cover;
-  background-position: center;
-  opacity: 0.9;
-  }
+      background-image: url('GPO%20BKM%202.jpg');
+      background-size: cover;
+      background-position: center;
+    }
 
     /* Moon and floating fabric decorative */
-    .decor{position:absolute;left:40px;top:20px;opacity:0.06;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 30% 30%, #ffffff33, transparent 20%);filter:blur(8px)}
-    .fabric{position:absolute;right:40px;top:40%;width:280px;height:160px;background:linear-gradient(90deg, rgba(155,89,255,0.25), rgba(110,231,183,0.12));transform:rotate(-12deg);border-radius:60px;opacity:0.06}
+    .decor{position:fixed;left:40px;top:20px;opacity:0.06;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 30% 30%, #ffffff33, transparent 20%);filter:blur(8px);pointer-events:none;z-index:0}
+    .fabric{position:fixed;right:40px;top:40%;width:280px;height:160px;background:linear-gradient(90deg, rgba(155,89,255,0.25), rgba(110,231,183,0.12));transform:rotate(-12deg);border-radius:60px;opacity:0.06;pointer-events:none;z-index:0}
 
     /* modal */
-    .modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:linear-gradient(180deg, rgba(0,0,0,0.6), rgba(255,255,255,0.02));padding:18px;border-radius:12px;min-width:260px;border:1px solid rgba(155,89,255,0.12);box-shadow:0 12px 40px rgba(0,0,0,0.8);display:none}
+    .modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:linear-gradient(180deg, rgba(20,10,30,0.97), rgba(30,16,45,0.97));padding:18px;border-radius:12px;width:min(92vw,360px);border:1px solid rgba(155,89,255,0.35);box-shadow:0 12px 40px rgba(0,0,0,0.8);display:none;z-index:1500}
     .modal.show{display:block}
     .modal h3{margin:0 0 8px 0}
     .modal p{margin:0}
 
     .footer-note{font-size:18px;opacity:0.8;text-align:center;margin-top:8px}
+
+    footer.site-footer{
+      position:relative;z-index:1;width:100%;max-width:1100px;padding:14px 12px;
+      background:linear-gradient(90deg,#9b59ff,#ff6ec7,#6ee7b7,#4cc9f0);
+      border-radius:14px;text-align:center;display:flex;flex-wrap:wrap;gap:6px 18px;
+      justify-content:center;align-items:center;font-size:14px;
+    }
+    footer.site-footer a{color:white;text-decoration:none;font-weight:600;padding:8px 2px}
+    footer.site-footer .hashtag{color:white;font-weight:700}
   </style>
 </head>
 <body>
-  <div class="decor"></div>
-  <div class="fabric"></div>
+  <div class="decor" aria-hidden="true"></div>
+  <div class="fabric" aria-hidden="true"></div>
   <div class="app">
     <div class="panel">
       <h1>Black Moon — Aerial Mines</h1>
@@ -119,11 +146,12 @@
             <option value="14">14 × 14</option>
           </select>
           <label for="mines">Errores</label>
-          <input id="mines" type="number" min="5" max="60" value="15" style="width:84px" />
+          <input id="mines" type="number" min="3" max="60" value="15" style="width:84px" />
         </div>
         <div class="row">
-          <button id="newBtn">Nueva Partida</button>
-          <button id="hintBtn" class="ghost">Mostrar Tip</button>
+          <button type="button" id="newBtn">Nueva Partida</button>
+          <button type="button" id="hintBtn" class="ghost">Mostrar Tip</button>
+          <button type="button" id="flagBtn" class="ghost" aria-pressed="false">🚩 Modo bandera</button>
         </div>
       </div>
 
@@ -138,24 +166,38 @@
         </div>
       </div>
 
-      <div class="hint">Click izquierdo para revelar. Click derecho para marcar (flag). En lugar de perder, recibirás consejos técnicos.</div>
-      <div class="footer-note"> Inspirado por Blackmoon Games.</div>
+      <div class="hint">Toca o haz clic para revelar. Click derecho, toque largo o el Modo bandera para marcar (flag). En lugar de perder, recibirás consejos técnicos.</div>
+      <div class="footer-note">Inspirado por Blackmoon Games.</div>
     </div>
 
     <div class="game-wrap">
       <div class="board-wrap">
-        <div id="board" class="board" aria-hidden="false"></div>
+        <div id="board" class="board" role="grid" aria-label="Tablero de Aerial Mines"></div>
         <div style="margin-top:10px;text-align:center;font-size:13px;opacity:0.9">Rutina parcial: <span id="routine">—</span></div>
       </div>
     </div>
   </div>
 
-  <div id="modal" class="modal" role="dialog" aria-modal="true">
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <h3 id="modalTitle">Error técnico detectado</h3>
     <p id="modalText"></p>
     <div style="height:8px"></div>
-    <div style="text-align:right"><button id="modalClose">Cerrar</button></div>
+    <div style="text-align:right"><button type="button" id="modalClose">Cerrar</button></div>
   </div>
+
+  <div id="lightbox" style="position:fixed;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.85);display:none;align-items:center;justify-content:center;z-index:2000;" role="dialog" aria-label="Figura ampliada">
+    <!-- Antes el id de esta imagen era un nombre de archivo y openLightbox
+         buscaba otro distinto: el lightbox nunca abría. -->
+    <img id="lightboxImg" alt="Figura de danza aérea ampliada" style="max-width:88%;max-height:88%;object-fit:contain;border-radius:8px;" />
+  </div>
+
+  <footer class="site-footer">
+    <a href="index.html">Inicio</a>
+    <a href="Games%20List.html">Más Juegos</a>
+    <a href="https://www.jotform.com/app/251536021952856">BlackMoon App</a>
+    <a href="https://open.spotify.com/show/1Jw4Vem2XkNuCG9pKqHRXy?si=590c8d663e18470c">Podcast</a>
+    <span class="hashtag">#GrupoBlackMoon</span>
+  </footer>
 
   <script>
     // --- Game logic adapted from classic Minesweeper but with educational twists ---
@@ -166,39 +208,46 @@
     const mineCountEl = document.getElementById('mineCount');
     const timerEl = document.getElementById('timer');
     const hintBtn = document.getElementById('hintBtn');
+    const flagBtn = document.getElementById('flagBtn');
     const routineEl = document.getElementById('routine');
     const modal = document.getElementById('modal');
     const modalTitle = document.getElementById('modalTitle');
     const modalText = document.getElementById('modalText');
     const modalClose = document.getElementById('modalClose');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
 
     let grid = [];
-    let size = parseInt(sizeSel.value);
-    let mineCount = parseInt(minesInput.value);
-    let revealed = 0;
+    let size = parseInt(sizeSel.value, 10);
+    let mineCount = parseInt(minesInput.value, 10);
+    let revealedSafe = 0;
     let flags = 0;
     let timer = 0; let timerInterval = null;
+    let minesPlaced = false;  // las minas se colocan tras el primer toque
+    let gameOver = false;
+    let flagMode = false;
 
-    // sample dataset: figures + short descriptions
+    // Figuras con nombre: antes solo traían img y la rutina imprimía
+    // "undefined → undefined".
     const FIGURES = [
-  {img:'f-01.png'},
-  {img:'f-02.png'},
-  {img:'f-03.jpg'},
-  {img:'f-04.jpg'},
-  {img:'f-05.jpg'},
-  {img:'f-06.jpg'},
-  {img:'f-07.jpg'},
-  {img:'f-08.jpg'}
-];
+      {name:'Figura 1', img:'f-01.png'},
+      {name:'Figura 2', img:'f-02.png'},
+      {name:'Figura 3', img:'f-03.jpg'},
+      {name:'Figura 4', img:'f-04.jpg'},
+      {name:'Figura 5', img:'f-05.jpg'},
+      {name:'Figura 6', img:'f-06.jpg'},
+      {name:'Figura 7', img:'f-07.jpg'},
+      {name:'Figura 8', img:'f-08.jpg'}
+    ];
 
     // errors (mines) tips
     const ERRORS = [
       {title:'Nudo suelto', text:'Revisa doblemente los nudos y el agarre antes de subir.'},
-      {title:'Split feo?', text:'Estira todos los dias, para poder realizarlo mejor.'},
+      {title:'¿Split feo?', text:'Estira todos los días, para poder realizarlo mejor.'},
       {title:'Tela torcida', text:'Alinea la tela para evitar rozamiento y giros involuntarios.'},
       {title:'Agarre débil', text:'Asegúrate de que las manos estén revisadas y secas.'},
-      {title:'te caiste?', text:'No te rindas.'},
-      {title:'Te deslizas?', text:'Busca breo o similares.'},
+      {title:'¿Te caíste?', text:'No te rindas.'},
+      {title:'¿Te deslizas?', text:'Busca brea o similares.'},
       {title:'Espacio insuficiente', text:'Verifica el espacio lateral para caídas y transiciones.'}
     ];
 
@@ -206,12 +255,18 @@
       grid = Array.from({length:n},()=>Array.from({length:n},()=>({mine:false,adj:0,revealed:false,flag:false,figure:null})));
     }
 
-    function placeMines(nM){
+    // Coloca minas evitando la primera casilla tocada y sus vecinas:
+    // el primer toque nunca es un error.
+    function placeMines(nM, safeR, safeC){
       let placed=0;const n=size;
-      while(placed < nM){
+      const isSafe=(r,c)=>Math.abs(r-safeR)<=1 && Math.abs(c-safeC)<=1;
+      let guard=0;
+      while(placed < nM && guard++ < 10000){
         const r=Math.floor(Math.random()*n), c=Math.floor(Math.random()*n);
-        if(!grid[r][c].mine){grid[r][c].mine=true;placed++;}
+        if(!grid[r][c].mine && !isSafe(r,c)){grid[r][c].mine=true;placed++;}
       }
+      mineCount = placed;
+      mineCountEl.textContent = Math.max(0, mineCount - flags);
     }
 
     function computeAdj(){
@@ -230,7 +285,6 @@
     }
 
     function assignFigures(){
-      // assign figures randomly to safe cells so revealing teaches a figure
       const safeCells=[];
       for(let r=0;r<size;r++) for(let c=0;c<size;c++) if(!grid[r][c].mine) safeCells.push([r,c]);
       for(const f of FIGURES){
@@ -241,182 +295,232 @@
       }
     }
 
+    function ensureMinesPlaced(r,c){
+      if(minesPlaced) return;
+      placeMines(mineCount, r, c);
+      computeAdj();
+      assignFigures();
+      minesPlaced = true;
+      startTimer();
+    }
+
     function buildBoard(){
       boardEl.innerHTML='';
-      boardEl.style.gridTemplateColumns = `repeat(${size}, auto)`;
+      boardEl.style.gridTemplateColumns = `repeat(${size}, minmax(0,1fr))`;
+      boardEl.style.maxWidth = (size*52) + 'px';
       for(let r=0;r<size;r++){
         for(let c=0;c<size;c++){
-          const el=document.createElement('div');
+          const el=document.createElement('button');
+          el.type='button';
           el.className='cell';
           el.dataset.r=r;el.dataset.c=c;
+          el.setAttribute('role','gridcell');
+          el.setAttribute('aria-label',`Casilla fila ${r+1}, columna ${c+1}`);
           el.addEventListener('click', onCellClick);
           el.addEventListener('contextmenu', onCellRight);
+          el.addEventListener('keydown', onCellKey);
+          // Toque largo en móvil = bandera
+          let pressTimer=null;
+          el.addEventListener('pointerdown', ()=>{
+            pressTimer=setTimeout(()=>{ el.dataset.longPress='1'; toggleFlag(r,c); }, 450);
+          });
+          const cancelPress=()=>{ if(pressTimer) clearTimeout(pressTimer); pressTimer=null; };
+          el.addEventListener('pointerup', cancelPress);
+          el.addEventListener('pointerleave', cancelPress);
+          el.addEventListener('pointercancel', cancelPress);
           boardEl.appendChild(el);
         }
       }
     }
 
     function startGame(){
-      size = parseInt(sizeSel.value);
-      mineCount = Math.max(3, Math.min(parseInt(minesInput.value)||10, Math.floor(size*size*0.4)));
+      size = parseInt(sizeSel.value, 10);
+      mineCount = Math.max(3, Math.min(parseInt(minesInput.value,10)||10, Math.floor(size*size*0.4)));
+      minesInput.value = mineCount; // reflejar el ajuste (ej. 4x4 no admite 15)
       mineCountEl.textContent = mineCount;
-      revealed=0;flags=0;timer=0;timerEl.textContent='0s';clearInterval(timerInterval);
-
+      revealedSafe=0;flags=0;timer=0;timerEl.textContent='0s';clearInterval(timerInterval);timerInterval=null;
+      minesPlaced=false;gameOver=false;
       makeGrid(size);
-      placeMines(mineCount);
-      computeAdj();
-      assignFigures();
       buildBoard();
       routineEl.textContent='—';
-      startTimer();
+      closeModal();
     }
 
     function startTimer(){
       clearInterval(timerInterval);
       timerInterval = setInterval(()=>{timer++;timerEl.textContent = timer+'s';},1000);
     }
+    function stopTimer(){ clearInterval(timerInterval); timerInterval=null; }
 
-    function onCellClick(e){
-      const r=parseInt(this.dataset.r), c=parseInt(this.dataset.c);
+    function onCellClick(){
+      if(this.dataset.longPress){ delete this.dataset.longPress; return; }
+      const r=parseInt(this.dataset.r,10), c=parseInt(this.dataset.c,10);
+      if(flagMode){ toggleFlag(r,c); return; }
+      if(gameOver) return;
       const cell = grid[r][c];
-      if(cell.revealed || cell.flag) return;
-      revealCell(r,c);
+      if(cell.revealed){
+        if(cell.figure) openLightbox(cell.figure.img, cell.figure.name);
+        return;
+      }
+      if(cell.flag) return;
+      ensureMinesPlaced(r,c);
+      revealCell(r,c,true);
       updateRoutine();
     }
 
-    function onCellRight(e){e.preventDefault();
-      const r=parseInt(this.dataset.r), c=parseInt(this.dataset.c);
+    function onCellRight(e){
+      e.preventDefault();
+      toggleFlag(parseInt(this.dataset.r,10), parseInt(this.dataset.c,10));
+    }
+
+    function onCellKey(e){
+      if(e.key==='f' || e.key==='F'){
+        e.preventDefault();
+        toggleFlag(parseInt(this.dataset.r,10), parseInt(this.dataset.c,10));
+      }
+    }
+
+    function toggleFlag(r,c){
+      if(gameOver) return;
       const cell = grid[r][c];
       if(cell.revealed) return;
       cell.flag = !cell.flag;
-      this.classList.toggle('flag', cell.flag);
+      getEl(r,c).classList.toggle('flag', cell.flag);
       flags += cell.flag ? 1 : -1;
       mineCountEl.textContent = Math.max(0, mineCount - flags);
     }
 
-    function revealCell(r,c){
+    function revealCell(r,c,fromUser){
       const cell=grid[r][c];
       if(cell.revealed || cell.flag) return;
-      cell.revealed=true; revealed++;
+      cell.revealed=true;
       const el = getEl(r,c);
       el.classList.add('revealed');
       if(cell.mine){
-        // educational modal instead of instant lose
         const err = ERRORS[Math.floor(Math.random()*ERRORS.length)];
         modalTitle.textContent = err.title;
         modalText.textContent = err.text;
         modal.classList.add('show');
+        modalClose.focus();
         playTone(120,0.12);
-        // reveal mine visually but don't end game
         el.textContent = '✕'; el.style.color='#ff6b6b';
-        el.style.fontSize = '16px';
+        el.classList.add('mine');
+        el.setAttribute('aria-label',`Error técnico: ${err.title}`);
         return;
       }
-      // safe cell
-      if(cell.adj>0){
+      revealedSafe++;
+      if(cell.figure){
+        const img = document.createElement('img');
+        img.src = encodeURI(cell.figure.img);
+        img.alt = cell.figure.name;
+        img.onerror = ()=>{ img.remove(); el.textContent = cell.adj>0 ? cell.adj : '🌙'; };
+        el.appendChild(img);
+        el.setAttribute('aria-label', cell.figure.name + ' (toca para ampliar)');
+      } else if(cell.adj>0){
         el.textContent = cell.adj;
         el.classList.add('n'+Math.min(cell.adj,4));
-      } else {
-        // flood fill reveal
+      }
+      if(cell.adj===0){
         for(let dr=-1;dr<=1;dr++) for(let dc=-1;dc<=1;dc++){
           const nr=r+dr, nc=c+dc;
           if(nr<0||nc<0||nr>=size||nc>=size) continue;
-          if(!grid[nr][nc].revealed) revealCell(nr,nc);
+          if(!grid[nr][nc].revealed) revealCell(nr,nc,false);
         }
       }
-      // show figure if assigned
-      if(cell.figure){
-        const img = document.createElement('img');
-        img.src = cell.figure.img;
-        img.style.width = '32px';
-        img.style.height = '32px';
-        img.style.objectFit = 'cover';
-        img.style.borderRadius = '4px';
-        img.style.cursor = 'pointer';
-        img.addEventListener('click',()=>{
-          openLightbox(cell.figure.img);
-        });
-        el.appendChild(img);
-      }
-      playTone(440-(cell.adj*30),0.06);(440-(cell.adj*30),0.06);
+      // Un solo tono por toque (antes la expansión en cascada disparaba
+      // decenas de osciladores a la vez).
+      if(fromUser) playTone(440-(cell.adj*30),0.06);
     }
 
     function getEl(r,c){
-      const idx = r*size + c;
-      return boardEl.children[idx];
+      return boardEl.children[r*size + c];
     }
 
     function updateRoutine(){
-      // simple: collect first 6 revealed safe figures into a mock routine
       const seq=[];
-      for(let r=0;r<size;r++) for(let c=0;c<size;c++){
-        const cell=grid[r][c];
-        if(cell.revealed && cell.figure) seq.push(cell.figure.name);
-        if(seq.length>=6) break;
+      for(let r=0;r<size && seq.length<6;r++){
+        for(let c=0;c<size && seq.length<6;c++){
+          const cell=grid[r][c];
+          if(cell.revealed && cell.figure) seq.push(cell.figure.name);
+        }
       }
       routineEl.textContent = seq.length? seq.join(' → ') : '—';
-      if(revealed >= (size*size - mineCount)){
-        setTimeout(()=>{ alert('¡Ganaste! Nueva partida.'); startGame(); }, 300);
+      // Ganar = revelar todas las casillas seguras (antes las minas
+      // reveladas también contaban y se podía "ganar" sin terminar).
+      if(!gameOver && minesPlaced && revealedSafe >= (size*size - mineCount)){
+        gameOver = true;
+        stopTimer();
+        modalTitle.textContent = '¡Ganaste! 🌑';
+        modalText.textContent = `Rutina completa en ${timer}s. Pulsa Nueva Partida para jugar otra vez.`;
+        modal.classList.add('show');
+        modalClose.focus();
+        playTone(660,0.15);
       }
     }
 
-    // small web-audio tone for feedback
     let audioCtx=null;
-    function initAudio(){ if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)(); }
-    function playTone(freq,dur){ initAudio(); const o = audioCtx.createOscillator(); const g = audioCtx.createGain(); o.frequency.value = freq; o.type='sine'; g.gain.value=0.06; o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + dur); }
+    function playTone(freq,dur){
+      try{
+        if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+        if(audioCtx.state==='suspended') audioCtx.resume();
+        const o = audioCtx.createOscillator(); const g = audioCtx.createGain();
+        o.frequency.value = freq; o.type='sine'; g.gain.value=0.06;
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + dur);
+      }catch(e){ /* sin audio no se rompe el juego */ }
+    }
 
-    // modal close
-    modalClose.addEventListener('click', ()=>{ modal.classList.remove('show'); });
+    function closeModal(){ modal.classList.remove('show'); }
+    modalClose.addEventListener('click', closeModal);
 
-    // hint button provides a safe reveal or tip
+    function openLightbox(src, name){
+      lightboxImg.src = encodeURI(src);
+      lightboxImg.alt = (name || 'Figura') + ' de danza aérea ampliada';
+      lightbox.style.display='flex';
+    }
+    lightbox.addEventListener('click', ()=>{ lightbox.style.display='none'; lightboxImg.removeAttribute('src'); });
+
+    document.addEventListener('keydown',(e)=>{
+      if(e.key==='Escape'){ closeModal(); lightbox.style.display='none'; }
+    });
+
     hintBtn.addEventListener('click', ()=>{
-      // find a safe unrevealed cell and reveal
+      if(gameOver) return;
+      if(!minesPlaced){
+        const r=Math.floor(Math.random()*size), c=Math.floor(Math.random()*size);
+        ensureMinesPlaced(r,c);
+        revealCell(r,c,true);
+        updateRoutine();
+        return;
+      }
       const candidates=[];
-      for(let r=0;r<size;r++) for(let c=0;c<size;c++) if(!grid[r][c].revealed && !grid[r][c].mine) candidates.push([r,c]);
+      for(let r=0;r<size;r++) for(let c=0;c<size;c++) if(!grid[r][c].revealed && !grid[r][c].mine && !grid[r][c].flag) candidates.push([r,c]);
       if(candidates.length===0) return;
       const idx=Math.floor(Math.random()*candidates.length); const [r,c]=candidates[idx];
-      revealCell(r,c);
+      revealCell(r,c,true);
       updateRoutine();
     });
 
+    flagBtn.addEventListener('click', ()=>{
+      flagMode = !flagMode;
+      flagBtn.setAttribute('aria-pressed', String(flagMode));
+    });
+
     newBtn.addEventListener('click', startGame);
+    sizeSel.addEventListener('change', startGame);
 
-    // initialize default
-    startGame();
+    // Espacio = tip, pero no mientras se escribe o se usa un control.
+    window.addEventListener('keydown',(e)=>{
+      if(e.code!=='Space') return;
+      const t=e.target;
+      if(t && t.closest && t.closest('input,select,textarea,button')) return;
+      e.preventDefault();
+      hintBtn.click();
+    });
 
-    // prevent context menu on board mobile long-press trick
     boardEl.addEventListener('contextmenu', (e)=>{e.preventDefault();});
 
-    // keyboard controls: space for hint
-    window.addEventListener('keydown',(e)=>{ if(e.code==='Space'){ e.preventDefault(); hintBtn.click(); } });
-
-    // responsive reduction of cell size for smaller boards
-    function adjustCells(){
-      const w = window.innerWidth;
-      const cells = document.querySelectorAll('.cell');
-      cells.forEach(c=>c.classList.toggle('small', w < 520));
-    }
-    window.addEventListener('resize', adjustCells);
-    adjustCells();
-
+    startGame();
   </script>
-<div id="lightbox" style="position:fixed;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.8);display:none;align-items:center;justify-content:center;z-index:2000;">
-    <img id="Imagen de WhatsApp 2025-11-02 a las 17.12.14_83e6c797.jpg" style="max-width:80%;max-height:80%;object-fit:contain;border-radius:8px;" />
-  </div>
-  <script>
-    function openLightbox(src){
-      const lb=document.getElementById('lightbox');
-      const im=document.getElementById('GPO BKM 2.jpg');
-      im.src=src;
-      lb.style.display='flex';
-      lb.onclick=()=>{lb.style.display='none';};
-    }
-  </script>
-<footer style="position:fixed;bottom:0;left:0;width:100%;padding:14px 0;background:linear-gradient(90deg,#9b59ff,#ff6ec7,#6ee7b7,#4cc9f0);text-align:center;display:flex;justify-content:space-around;font-size:14px;border-top:1px solid rgba(255,255,255,0.08);">
-  <a href="https://www.jotform.com/app/251536021952856" style="color:white;text-decoration:none;font-weight:600;">BlackMoon App</a>
-  <a href="https://charly336.github.io/BLACKMOON-WEB/Games%20List.html" style="color:white;text-decoration:none;font-weight:600;">Mas Juegos</a>
-  <a href="https://open.spotify.com/show/1Jw4Vem2XkNuCG9pKqHRXy?si=590c8d663e18470c" style="color:white;text-decoration:none;font-weight:600;">Podcast</a>
-</footer>
 </body>
 </html>
-

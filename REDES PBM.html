@@ -382,9 +382,69 @@ footer {
 
 </style>
 
+<!-- Unificación con el hub principal: Montserrat + Space Grotesk -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== UNIFICACIÓN HUB BLACKMOON (misma cabecera/tipografía/colores/botones que index.html) ===== */
+:root{
+  --bg-void:#07070b; --bg-elevated:rgba(20,21,29,.68); --bg-card:rgba(255,255,255,.045);
+  --bg-card-hover:rgba(180,109,225,.12); --border-subtle:rgba(255,255,255,.11);
+  --border-accent:rgba(180,109,225,.45); --text-main:#f5f6fa;
+  --text-muted:rgba(245,246,250,.62); --accent-moon:#c084fc; --accent-gold:#f5be27;
+}
+html{background:var(--bg-void);scroll-behavior:smooth}
+body{font-family:'Montserrat',-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif !important;color:var(--text-main);overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif !important;letter-spacing:-.015em}
+img,video,iframe{max-width:100%}
+table{display:block;overflow-x:auto;max-width:100%}
+.bm-top-nav{position:sticky;top:14px;z-index:5000;max-width:1040px;margin:14px auto 0;padding:10px 18px;
+  border:1px solid var(--border-subtle);border-radius:999px;background:rgba(12,13,19,.72);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;width:calc(100% - 24px)}
+.bm-brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--text-main);text-decoration:none;white-space:nowrap}
+.bm-nav-links{display:flex;align-items:center;gap:18px;list-style:none;margin:0;padding:0}
+.bm-nav-links a{color:var(--text-muted);text-decoration:none;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;transition:color .2s ease}
+.bm-nav-links a:hover{color:var(--accent-moon)}
+.bm-back{flex:0 0 auto;border:1px solid var(--border-subtle);border-radius:999px;padding:7px 14px;
+  background:linear-gradient(135deg,#7e22ce,#c084fc);color:#fff;text-decoration:none;font-size:.8rem;font-weight:600;white-space:nowrap;transition:transform .2s ease}
+.bm-back:hover{transform:translateY(-2px)}
+.bm-hub-footer{max-width:1040px;margin:36px auto 24px;padding:20px;border-top:1px solid var(--border-subtle);
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;
+  font-size:.85rem;color:var(--text-muted);box-sizing:border-box;width:calc(100% - 24px)}
+.bm-hub-footer a{color:var(--accent-moon);text-decoration:none;font-weight:600}
+.bm-hub-footer a:hover{text-decoration:underline}
+.bm-hashtag{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:.08em;color:var(--accent-moon)}
+@media (max-width:900px){.bm-nav-links{display:none}}
+@media (max-width:600px){.bm-top-nav{margin:10px auto 0;padding:10px 14px;top:10px}.bm-brand{font-size:.75rem}}
+
+body{padding-top:0}
+.page{max-width:1040px}
+h1{font-family:'Space Grotesk',sans-serif}
+h1 span,.eyebrow,.store-head h2,.product-card .price{color:var(--accent-moon)}
+.carousel,.product-card{background:var(--bg-elevated);border-color:var(--border-subtle);border-radius:26px;backdrop-filter:blur(20px)}
+.product-card:hover{border-color:var(--border-accent)}
+.buy-button,.order-button{border-radius:999px}
+.topbar{margin-top:18px}
+@media (max-width:600px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 
 <body>
+<!-- Cabecera del hub principal + regreso -->
+<nav class="bm-top-nav" aria-label="Navegación principal">
+  <a href="index.html" class="bm-brand">🌓 BLACKMOON GROUP</a>
+  <ul class="bm-nav-links">
+    <li><a href="index.html">Hub</a></li>
+    <li><a href="apps.html">Apps</a></li>
+    <li><a href="REDES%20PBM.html">Productos</a></li>
+    <li><a href="Blackmoon%20music.html">Música</a></li>
+  </ul>
+  <a href="index.html" class="bm-back">← Volver al hub</a>
+</nav>
+
 <main class="page">
     <nav class="topbar" aria-label="Navegación principal">
         <a href="index.html">Inicio</a>
@@ -579,5 +639,10 @@ backgroundToggle.addEventListener("click", () => {
 });
 </script>
 
+<!-- Regreso al hub + hashtag oficial -->
+<footer class="bm-hub-footer">
+  <a href="index.html">← Volver al hub Blackmoon</a>
+  <span class="bm-hashtag">#GrupoBlackMoon</span>
+</footer>
 </body>
 </html>

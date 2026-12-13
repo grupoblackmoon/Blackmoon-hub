@@ -2,12 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <title>♥️♣️ Memorama  V3.0 ♣️♥️</title>
 
-<a href="https://www.contadorvisitasgratis.com" title="gadgets contador de visitas">
-<img src="https://counter1.optistats.ovh/private/contadorvisitasgratis.php?c=e4ter7d3tamrl93dlj286c1yz6wqyrcp" border="0" title="gadgets contador de visitas" alt="gadgets contador de visitas">
-</a>
 
 <style>
   :root{
@@ -172,21 +169,48 @@
   input[type=file]{width:100%;}
   .muted{opacity:0.86;font-size:0.9rem}
 </style>
+<style>
+  /* === Tema oscuro cósmico morado + responsive (corrección) === */
+  :root{--bg:#0a0618;--panel:rgba(124,58,237,.12);--accent:#f3e8ff;--shadow:0 8px 28px rgba(124,58,237,.35)}
+  body{background:radial-gradient(1100px 600px at 80% -10%,#3b1470 0%,transparent 60%),radial-gradient(800px 500px at 0% 110%,#1e0a45 0%,transparent 55%),linear-gradient(180deg,#0a0618,#120826 60%,#070313);-webkit-tap-highlight-color:transparent}
+  header{flex-wrap:wrap;gap:10px;border-bottom:1px solid rgba(168,85,247,.35)}
+  .logo{background:radial-gradient(circle at 32% 30%,#e9d5ff,#7c3aed 55%,#2e1065);color:#fff;font-size:.62rem;text-align:center;padding:4px}
+  .controls{flex-wrap:wrap}
+  .btn{background:rgba(124,58,237,.18);border:1px solid rgba(168,85,247,.55);min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
+  .btn:active{transform:scale(.97)}
+  .stat{background:rgba(124,58,237,.14);border:1px solid rgba(168,85,247,.3)}
+  .table-area{background:linear-gradient(180deg,rgba(124,58,237,.10),rgba(0,0,0,.25));border:1px solid rgba(168,85,247,.3)}
+  #board{width:100%}
+  .card{touch-action:manipulation;outline:none}
+  .card:focus-visible{box-shadow:0 0 0 3px #a855f7;border-radius:12px}
+  .card-front{background:linear-gradient(150deg,#2e1065,#170a38);color:#e9d5ff;text-align:center;padding:6px;font-size:.8rem;word-break:break-word}
+  .card-back{background:linear-gradient(135deg,#4c1d95,#170a38 70%);border:1px solid rgba(168,85,247,.6);color:#e9d5ff;text-align:center;padding:4px;font-size:.72rem}
+  footer{flex-wrap:wrap;background:rgba(10,6,24,.85)!important;border-top:1px solid rgba(168,85,247,.35)}
+  .hashtag{color:#c084fc;font-weight:700}
+  audio{max-width:100%}
+  @media(max-width:600px){
+    main{padding:12px}.table-area{padding:10px}#board{gap:8px}
+    .stats{flex-direction:row}.stat{min-width:70px;padding:8px}
+    .controls .btn{padding:8px 10px;font-size:.85rem}
+    h1{font-size:.95rem}
+  }
+</style>
 </head>
 
 <body>
 
 <header>
   <div class="brand">
-    <div class="GPO BKM 2.jpg">BLACKMOON GAMES</div>
+    <div class="logo">☾<br>BLACKMOON</div>
     <div>
       <h1>♥️♣️ Memorama  V3.0 ♣️♥️</h1>
-      <div style="font-size:.98rem;opacity:.5">BIENVENIDO AEREALISTA DIVIERTETE</div>
+      <div style="font-size:.98rem;opacity:.5">BIENVENIDO AEREALISTA, DIVIÉRTETE</div>
     </div>
   </div>
 
   <div class="controls">
-      <button class="btn" id="restartBtn" title="Reiniciar nivel">SIGUE INTENTAND0</button>
+      <a class="btn" href="Games List.html" title="Regresar a la lista de juegos">← Juegos</a>
+      <button class="btn" id="restartBtn" title="Reiniciar nivel">SIGUE INTENTANDO</button>
       <button class="btn" id="nextBtn" title="Siguiente nivel">Siguiente Nivel</button>
 
       <!-- ⭐ NUEVO BOTÓN DE PAUSA AQUÍ ⭐ -->
@@ -221,7 +245,7 @@
   <footer>
     <div id="footerLeft">BLACKMOON RECORDS •NUESTRAS CANCIONES</div>
     <div id="footerRight"><a id="footerLink" href="https://open.spotify.com/intl-es/artist/4lF7Q4iXqYQgTGV2rtNteG?si=mxy7FSeBTiqYhgX-LF5h0Q" target="_blank" rel="noopener">ESCUCHAR</a></div>
-    <img src="Imagen de WhatsApp 2025-10-03 a las 13.27.12_d93fc255.jpg" alt="Logo" style="width:70px; vertical-align:middle; margin-right:20px;">
+    <img src="Imagen%20de%20WhatsApp%202025-10-03%20a%20las%2013.27.12_d93fc255.jpg" alt="Logo" onerror="this.style.display='none'" style="width:70px; vertical-align:middle; margin-right:20px;">
   </footer>
 
   <!-- Panel de desarrollador (oculto para jugadores) -->
@@ -247,7 +271,7 @@
     <label class="muted">Configuración rápida</label>
     <div style="display:flex;gap:8px;margin-top:6px">
       <input id="levelsCount" type="number" value="30" min="1" style="width:100px" />
-      <input id="timePerLevel" type="number" value="60" min="10" style="width:120px" />
+      <input id="timePerLevel" type="number" value="120" min="10" style="width:120px" />
     </div>
 
     <div style="display:flex;gap:8px;margin-top:12px">
@@ -325,6 +349,8 @@ let timer = null;
 let matchedPairs = 0;
 let totalPairs = 0;
 let developerModeActive = false;
+let paused = false;
+let gameGen = 0; // invalida timeouts de niveles anteriores al reiniciar
 
 /* Recursos en memoria (pueden ser reemplazados por uploader en modo dev) */
 let cardPool = [...DEFAULT_CARDS];       // images (URLs or dataURLs)
@@ -339,6 +365,7 @@ const timeEl = document.getElementById('time');
 const pairsEl = document.getElementById('pairs');
 const bgm = document.getElementById('bgm');
 const restartBtn = document.getElementById('restartBtn');
+const pauseBtn = document.getElementById('pauseBtn');
 const nextBtn = document.getElementById('nextBtn');
 const unlockDevBtn = document.getElementById('unlockDevBtn');
 const devPanel = document.getElementById('devPanel');
@@ -351,6 +378,8 @@ const loadDefaultsBtn = document.getElementById('loadDefaults');
 
 /* Eventos UI */
 restartBtn.addEventListener('click', ()=>startLevel(level));
+pauseBtn.addEventListener('click', togglePause);
+function togglePause(){ paused=!paused; pauseBtn.textContent = paused ? '▶ Seguir' : '⏸ Pausa'; if(!paused && bgm.src && bgm.paused) bgm.play().catch(()=>{}); if(paused) bgm.pause(); }
 nextBtn.addEventListener('click', ()=>{ if(level < levelsTotal) startLevel(level+1); });
 unlockDevBtn.addEventListener('click', unlockDeveloperPanel);
 closeDev.addEventListener('click', ()=>{ devPanel.style.display='none'; developerModeActive=false; });
@@ -422,7 +451,7 @@ function applyDeveloperSettings(){
   const ft = document.getElementById('footerText').value.trim();
   const fu = document.getElementById('footerURL').value.trim();
   if(ft) document.getElementById('footerLeft').textContent = ft;
-  if(fu) { document.getElementById('footerLink').href = fu; document.getElementById('footerLink').textContent = (new URL(fu)).hostname; }
+  if(fu) { try{ const u=new URL(fu); document.getElementById('footerLink').href=u.href; document.getElementById('footerLink').textContent=u.hostname; }catch(e){ alert('URL del footer no válida, se conserva la anterior.'); } }
   alert('Configuración aplicada. Reiniciando nivel actual...');
   startLevel(level);
 }
@@ -433,7 +462,7 @@ function loadDemoDefaults(){
   musicPool = [...DEFAULT_TRACKS];
   cardBackLogo = CARD_BACK_LOGO;
   levelsTotal = 30;
-  timePerLevel = 60;
+  timePerLevel = 120;
   document.getElementById('footerLeft').textContent = 'Black Moon • Juego de Memoria';
   document.getElementById('footerLink').href = '#';
   document.getElementById('footerLink').textContent = 'Visitar';
@@ -458,9 +487,7 @@ function pickCardsForLevel(lv){
 
   // A partir de nivel 21 usar el mismo set de cartas (first N of pool) pero shuffled on board
   let pool = cardPool.slice();
-  if(pool.length < pairs){
-    while(pool.length < pairs) pool = pool.concat(pool.slice(0, pairs - pool.length));
-  }
+  if(pool.length < pairs){ pairs = Math.max(1, pool.length); totalPairs = pairs; pairsEl.textContent = `${matchedPairs}/${totalPairs}`; }
   let chosen;
   if(lv >= 21){
     chosen = pool.slice(0, pairs);
@@ -475,8 +502,9 @@ function pickCardsForLevel(lv){
 
 function renderBoard(deck){
   boardEl.innerHTML = '';
-  const cols = Math.min(6, Math.ceil(Math.sqrt(deck.length)));
-  boardEl.style.gridTemplateColumns = `repeat(${cols}, minmax(80px, 1fr))`;
+  let cols = Math.min(6, Math.ceil(Math.sqrt(deck.length)));
+  if(window.innerWidth < 480) cols = Math.min(cols, deck.length > 20 ? 5 : 4);
+  boardEl.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
 
   deck.forEach((cardObj, idx) => {
     const card = document.createElement('div'); card.className = 'card'; card.dataset.idx = idx; card.dataset.pair = cardObj.id;
@@ -484,12 +512,16 @@ function renderBoard(deck){
 
     // front (imagen)
     const frontFace = document.createElement('div'); frontFace.className='card-face card-front';
-    const frontImg = document.createElement('img'); frontImg.src = cardObj.img; frontImg.alt='carta';
+    const frontImg = document.createElement('img'); frontImg.alt='carta'; frontImg.loading='lazy';
+    frontImg.onerror = ()=>{ frontFace.textContent = '☾ ' + String(cardObj.img).replace(/\.[a-z0-9]+$/i,'').replace(/^data:.*$/,'carta'); };
+    frontImg.src = /^data:/.test(cardObj.img) ? cardObj.img : encodeURI(cardObj.img);
     frontFace.appendChild(frontImg);
 
     // back (logo)
     const backFace = document.createElement('div'); backFace.className='card-face card-back';
-    const backImg = document.createElement('img'); backImg.src = cardBackLogo; backImg.alt='logo reverso';
+    const backImg = document.createElement('img'); backImg.alt='logo reverso';
+    backImg.onerror = ()=>{ backFace.textContent = '☾ BLACKMOON'; };
+    backImg.src = /^data:/.test(cardBackLogo) ? cardBackLogo : encodeURI(cardBackLogo);
     backFace.appendChild(backImg);
 
     inner.appendChild(frontFace); inner.appendChild(backFace);
@@ -497,13 +529,15 @@ function renderBoard(deck){
     // start with back visible (not flipped)
     card.classList.remove('flipped');
 
+    card.setAttribute('role','button'); card.setAttribute('tabindex','0'); card.setAttribute('aria-label','Carta tapada');
     card.addEventListener('click', ()=> onCardClick(card, cardObj));
+    card.addEventListener('keydown', (e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); onCardClick(card, cardObj); } });
     boardEl.appendChild(card);
   });
 }
 
 function onCardClick(cardEl, cardObj){
-  if(busy) return;
+  if(busy || paused) return;
   if(cardEl.classList.contains('flipped')) return; // already open
   cardEl.classList.add('flipped');
 
@@ -511,6 +545,7 @@ function onCardClick(cardEl, cardObj){
 
   // second pick
   busy = true;
+  const gen = gameGen;
   const second = {el: cardEl, id: cardObj.id};
 
   if(firstPick.id === second.id){
@@ -519,6 +554,7 @@ function onCardClick(cardEl, cardObj){
     score += 100 + Math.max(0, timeLeft - 5);
     updateUI();
     setTimeout(()=> {
+      if(gen !== gameGen) return;
       // hide matched cards (or keep flipped but disabled)
       firstPick.el.style.visibility = 'hidden';
       second.el.style.visibility = 'hidden';
@@ -530,6 +566,7 @@ function onCardClick(cardEl, cardObj){
     score = Math.max(0, score - 15);
     updateUI();
     setTimeout(()=> {
+      if(gen !== gameGen) return;
       firstPick.el.classList.remove('flipped');
       second.el.classList.remove('flipped');
       busy = false; firstPick = null;
@@ -558,72 +595,39 @@ bgm.loop = true;
 let currentTrackIndex = -1;
 let fading = false;
 
+let fadeTimers = [];
+function clearFades(){ fadeTimers.forEach(clearInterval); fadeTimers = []; fading = false; }
 function fadeToNewTrack(track) {
-    if (!track) {
-        // sin pista: hacer fade out y pausar
-        if (fading) return;
-        fading = true;
-        let vol = bgm.volume;
-        const fadeOut = setInterval(() => {
-            if (vol > 0.01) {
-                vol -= 0.02;
-                bgm.volume = Math.max(vol, 0);
-            } else {
-                clearInterval(fadeOut);
-                bgm.pause();
-                bgm.src = '';
-                fading = false;
-            }
-        }, 70);
-        return;
-    }
-
-    // Si ya es la misma src, intentar continuar (no reiniciar)
+    clearFades();
+    const target = 0.55;
+    if (!track) { bgm.pause(); bgm.removeAttribute('src'); bgm.load(); return; }
     try {
-      const currentSrc = bgm.src || '';
-      // compare only filenames if musicPool contains relative names
-      const currentName = currentSrc.split('/').pop();
-      const newName = (typeof track === 'string') ? track.split('/').pop() : '';
+      const currentName = decodeURIComponent((bgm.src || '').split('/').pop() || '');
+      const newName = (typeof track === 'string' && !/^data:/.test(track)) ? track.split('/').pop() : '';
       if (currentName && newName && currentName === newName) {
-        // misma pista; si está pausada, reanudar; si ya suena, mantener
-        if (bgm.paused) bgm.play().catch(()=>{});
+        if (bgm.paused && !paused) bgm.play().catch(()=>{});
         return;
       }
     } catch(e){ /* ignore */ }
-
-    if (fading) return;
     fading = true;
-
-    // Fade OUT
     let vol = bgm.volume;
     const fadeOut = setInterval(() => {
-        if (vol > 0.01) {
-            vol -= 0.02;
-            bgm.volume = Math.max(vol, 0);
-        } else {
-            clearInterval(fadeOut);
-
-            // Cambiar pista (mantener loop true)
-            bgm.src = track;
-            bgm.play().catch(()=>{});
-
-            // Fade IN
-            let vol2 = 0;
-            bgm.volume = 0;
-            const target = 0.55;
-            const fadeIn = setInterval(() => {
-                if (vol2 < target - 0.01) {
-                    vol2 += 0.02;
-                    bgm.volume = Math.min(vol2, target);
-                } else {
-                    bgm.volume = target;
-                    clearInterval(fadeIn);
-                    fading = false;
-                }
-            }, 70);
-        }
+        if (vol > 0.03) { vol -= 0.03; bgm.volume = Math.max(vol, 0); return; }
+        clearInterval(fadeOut);
+        bgm.src = /^data:/.test(track) ? track : encodeURI(track);
+        bgm.volume = 0;
+        if (!paused) bgm.play().catch(()=>{}); // autoplay puede bloquearse: queda el control visible
+        let vol2 = 0;
+        const fadeIn = setInterval(() => {
+            vol2 += 0.03;
+            if (vol2 >= target) { bgm.volume = target; clearInterval(fadeIn); fading = false; }
+            else bgm.volume = vol2;
+        }, 70);
+        fadeTimers.push(fadeIn);
     }, 70);
+    fadeTimers.push(fadeOut);
 }
+bgm.addEventListener('error', ()=>{ /* pista no encontrada en el repo: el juego sigue sin música */ }, true);
 
 function updateMusicForLevel(lv) {
     if (!musicPool || !musicPool.length) {
@@ -646,6 +650,8 @@ function updateMusicForLevel(lv) {
 /* Timer & music integrated */
 function startLevel(lv){
   clearInterval(timer);
+  gameGen++;
+  paused = false; pauseBtn.textContent = '⏸ Pausa';
   level = lv;
   matchedPairs = 0;
   firstPick = null;
@@ -660,6 +666,7 @@ function startLevel(lv){
   updateMusicForLevel(level);
 
   timer = setInterval(()=>{
+    if(paused) return;
     timeLeft--; updateUI();
     if(timeLeft <= 0){
       clearInterval(timer);
@@ -673,7 +680,7 @@ function checkLevelComplete(){
   if(matchedPairs >= totalPairs){
     clearInterval(timer);
     setTimeout(()=> {
-      alert(`¡Nivel ${level} \n\n¡¡¡Bien hecho Aerealista 😍!!!\nVamos al siguiente nivel!🥇`);
+      alert(`¡Nivel ${level} completado!\n\n¡¡¡Bien hecho Aerealista 😍!!!\nVamos al siguiente nivel!🥇`);
       if(level < levelsTotal) startLevel(level+1); else {
         alert(`¡🥇Juego completado🥇! Puntaje final: ${score}`);
         // reiniciar o detener según preferencia
@@ -686,8 +693,10 @@ function checkLevelComplete(){
 
 /* Inicialización: atajos de teclado */
 document.addEventListener('keydown', (e)=>{
+  if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
   if(e.key==='r') startLevel(level);
   if(e.key==='n') { if(level<levelsTotal) startLevel(level+1); }
+  if(e.key==='p') togglePause();
 });
 
 /* START */
@@ -698,27 +707,26 @@ startLevel(1);
 </script>
   <!-- pagina principal -->
   <div style="display: inline-block;">
-    <a href="https://charly336.github.io/BLACKMOON-WEB/" style="text-decoration: none;">
-      <img src="bkm systerms 2.0.jpg" alt="Pagina principal" width="70" height="80" style="vertical-align: middle; border-radius: 18px;">
+    <a href="https://grupoblackmoon.github.io/Blackmoon-hub/" style="text-decoration: none;">
+      <img src="bkm%20systerms%202.0.jpg" alt="Pagina principal" onerror="this.style.display='none'" width="70" height="80" style="vertical-align: middle; border-radius: 18px;">
       <span>Regresar a nuestra pagina principal</span>
     </a> 
 
-    <a href="https://charly336.github.io/BLACKMOON-WEB/Games%20List.html" style="text-decoration: none;">
-      <img src="Imagen de WhatsApp 2025-11-02 a las 17.12.14_83e6c797.jpg" alt="Mas juegos" width="70" height="80" style="vertical-align: middle; border-radius: 18px;">
+    <a href="Games List.html" style="text-decoration: none;">
+      <img src="Imagen%20de%20WhatsApp%202025-11-02%20a%20las%2017.12.14_83e6c797.jpg" alt="Mas juegos" onerror="this.style.display='none'" width="70" height="80" style="vertical-align: middle; border-radius: 18px;">
       <span>Nuestros Juegos</span>
     </a> 
 
     <a href="https://www.jotform.com/app/251536021952856" style="text-decoration: none;">
-      <img src="systems2.jpg" alt="Mas juegos" width="70" height="80" style="vertical-align: middle; border-radius: 18px;">
+      <img src="systems2.jpg" alt="Mas juegos" onerror="this.style.display='none'" width="70" height="80" style="vertical-align: middle; border-radius: 18px;">
       <span>Nuestra App</span>
     </a> 
   </div>
 
   <!-- Footer con imagen y texto -->
-  <footer style="text-align:center; padding:10px; background: linear-gradient(to right, #0B6623, #432A28, #320013, #21000C, #120006);
-">
-    <img src="GPO BKM 2.jpg" alt="Logo" style="width:70px; vertical-align:middle; margin-right:20px;">
-    <span>© 2025-2026 Grupo Black Moon - Todos los derechos reservados</span>
+  <footer style="text-align:center;padding:10px">
+    <img src="GPO%20BKM%202.jpg" alt="Logo" onerror="this.style.display='none'" style="width:70px; vertical-align:middle; margin-right:20px;">
+    <span>© 2025-2026 Grupo Black Moon - Todos los derechos reservados · <span class="hashtag">#GrupoBlackMoon</span></span>
   </footer>
 
 </body>

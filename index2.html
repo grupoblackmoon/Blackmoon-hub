@@ -2,375 +2,336 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title> Flap — Black Moon</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aerial Flap — Blackmoon</title>
 <style>
-  :root{
-    --accent:#a020f0;
-    --glass:rgba(255,255,255,0.06);
-    --border:rgba(255,255,255,0.12);
-  }
-  html,body{
-    margin:0;
-    background:#000;
-    color:#fff;
-    overflow:hidden;
-    font-family:Arial;
-  }
-  canvas{
-    display:block;
-    margin:0 auto;
-    touch-action:none;
-  }
-
-  /* HUD */
-  #score{
-    position:fixed;top:14px;left:50%;
-    transform:translateX(-50%);
-    font-size:32px;font-weight:700;
-    text-shadow:0 0 10px var(--accent);
-    z-index:50;
-  }
-
-  #level{
-    position:fixed;top:14px;right:14px;
-    background:var(--glass);
-    border:1px solid var(--border);
-    padding:8px 14px;
-    border-radius:12px;
-    z-index:50;
-  }
-
-  /* Neblina */
-  #fog{
-    position:fixed;
-    inset:0;
-    pointer-events:none;
-    background:url("neblina.png");
-    background-size:cover;
-    opacity:0.23;
-    mix-blend-mode:screen;
-    animation:fogMove 22s linear infinite;
-    z-index:40;
-  }
-
-  @keyframes fogMove{
-    0%{transform:translateX(0);}
-    100%{transform:translateX(-600px);}
-  }
-
-  /* Menú */
-  .menu{
-    position:fixed;inset:0;
-    display:flex;align-items:center;justify-content:center;
-    background:rgba(0,0,0,0.7);
-    backdrop-filter:blur(8px);
-    z-index:90;
-  }
-  .card{
-    padding:30px;
-    width:min(500px,92%);
-    border-radius:16px;
-    background:rgba(255,255,255,0.06);
-    border:1px solid var(--border);
-    text-align:center;
-  }
-  .btn{
-    padding:14px 22px;
-    margin-top:16px;
-    border-radius:14px;
-    background:var(--glass);
-    color:#fff;cursor:pointer;
-    border:1px solid var(--border);
-    font-size:18px;
-  }
-
-  .btn:hover{transform:scale(1.05);}
-
-  /* Game Over */
-  .overlay{
-    position:fixed;inset:0;
-    background:rgba(0,0,0,0.65);
-    display:none;align-items:center;justify-content:center;
-    z-index:90;
-  }
-  .overlay.show{display:flex;}
-
+  :root{--accent:#a855f7;--glass:rgba(124,58,237,.14);--border:rgba(168,85,247,.45)}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:#070313;color:#f3e8ff;overflow:hidden;font-family:system-ui,Arial,sans-serif;height:100dvh}
+  canvas{display:block;margin:0 auto;touch-action:none}
+  #score{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);font-size:34px;font-weight:800;text-shadow:0 0 14px var(--accent);z-index:50;pointer-events:none}
+  #level{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;background:var(--glass);border:1px solid var(--border);padding:8px 14px;border-radius:12px;z-index:50;pointer-events:none}
+  #backBtn{position:fixed;top:calc(12px + env(safe-area-inset-top));left:12px;background:var(--glass);border:1px solid var(--border);padding:10px 14px;border-radius:12px;z-index:60;color:#f3e8ff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+  #pauseBtn{position:fixed;top:calc(64px + env(safe-area-inset-top));right:12px;background:var(--glass);border:1px solid var(--border);border-radius:12px;z-index:60;color:#f3e8ff;min-height:44px;min-width:44px;cursor:pointer;display:none}
+  /* Neblina: degradado propio (la imagen neblina.png puede no existir en el repo);
+     se mueve en vaivén para no dejar el borde derecho descubierto. */
+  #fog{position:fixed;inset:-10% -30%;pointer-events:none;z-index:40;opacity:.5;mix-blend-mode:screen;
+       background:radial-gradient(45% 30% at 25% 70%,rgba(168,85,247,.20),transparent 70%),
+                  radial-gradient(40% 26% at 75% 30%,rgba(192,132,252,.16),transparent 70%),
+                  radial-gradient(35% 22% at 55% 85%,rgba(124,58,237,.18),transparent 70%);
+       animation:fogMove 16s ease-in-out infinite alternate}
+  @keyframes fogMove{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+  .menu,.overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(7,3,19,.72);backdrop-filter:blur(8px);z-index:90;padding:16px}
+  .overlay{display:none}.overlay.show{display:flex}
+  .card{padding:28px 24px;width:min(500px,94vw);border-radius:18px;background:rgba(30,10,69,.55);border:1px solid var(--border);text-align:center;box-shadow:0 12px 40px rgba(124,58,237,.35)}
+  .card h2,.card h3{margin:.2em 0}
+  .btn{padding:14px 26px;margin-top:14px;border-radius:14px;background:rgba(124,58,237,.28);color:#fff;cursor:pointer;border:1px solid var(--border);font-size:18px;min-height:52px;text-decoration:none;display:inline-block}
+  .btn:active{transform:scale(.97)}
+  .hashtag{color:#c084fc;font-weight:700}
+  footer{position:fixed;left:0;right:0;bottom:0;z-index:55;text-align:center;padding:8px 10px calc(8px + env(safe-area-inset-bottom));font-size:13px;color:#d8b4fe;pointer-events:none;text-shadow:0 1px 6px #000}
 </style>
 </head>
 <body>
 
-<!-- HUD -->
 <div id="score">0</div>
 <div id="level">Nivel 1</div>
+<a id="backBtn" href="Games List.html">← Juegos</a>
+<button id="pauseBtn" type="button" aria-label="Pausar">⏸</button>
 <div id="fog"></div>
 
-<!-- MENÚ -->
 <div id="menu" class="menu">
   <div class="card">
-    <h2>Aerial Flap</h2>
+    <h2>☾ Aerial Flap</h2>
     <p>Modo Noche • Neblina • Música • Partículas</p>
-
-    <button class="btn" id="startBtn">Iniciar</button>
+    <p style="opacity:.8;font-size:14px">Toca, haz clic o pulsa Espacio para volar entre los pilares.</p>
+    <button class="btn" id="startBtn" type="button">Iniciar</button>
     <br>
-    <label style="opacity:0.8;font-size:14px;">
-      <input type="checkbox" id="menuMusicToggle" checked>
-      Música del Menú
+    <label style="opacity:.85;font-size:14px;display:inline-block;margin-top:14px">
+      <input type="checkbox" id="menuMusicToggle" checked> Música del Menú
     </label>
+    <p class="hashtag">#GrupoBlackMoon</p>
   </div>
 </div>
 
-<!-- GAME OVER -->
 <div id="overlay" class="overlay">
   <div class="card">
     <h3>Game Over</h3>
     <p id="goScore">Puntos: 0</p>
-    <button class="btn" id="retryBtn">Reintentar</button>
+    <p id="goBest" style="opacity:.85"></p>
+    <button class="btn" id="retryBtn" type="button">Reintentar</button>
+    <br>
+    <a class="btn" href="Games List.html">← Juegos</a>
+    <p class="hashtag">#GrupoBlackMoon</p>
   </div>
 </div>
 
-<!-- CANVAS -->
 <canvas id="gameCanvas"></canvas>
+<footer>☾ Grupo Blackmoon · <span class="hashtag">#GrupoBlackMoon</span></footer>
 
-<!-- AUDIO -->
-<audio id="menuMusic" src="menu.mp3" loop></audio>
-<audio id="music1" src="6.-Silencio de la Noche.m4a" loop></audio>
-<audio id="music1" src="1.- Volando con Black Moon.m4a" loop></audio>
+<!-- AUDIO: antes las dos pistas de juego compartían el mismo id y la segunda
+     era inalcanzable. Ahora music1 y music2 alternan por nivel. -->
+<audio id="menuMusic" src="menu.mp3" loop preload="none"></audio>
+<audio id="music1" src="6.-Silencio%20de%20la%20Noche.m4a" loop preload="none"></audio>
+<audio id="music2" src="1.-%20Volando%20con%20Black%20Moon.m4a" loop preload="none"></audio>
 
 <script>
-/* ====== CANVAS ====== */
-const canvas=document.getElementById("gameCanvas");
-const ctx=canvas.getContext("2d");
-let DPR=window.devicePixelRatio||1;
+"use strict";
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+let DPR = 1, W = 0, H = 0;
+const stars = Array.from({length: 90}, () => ({x: Math.random(), y: Math.random(), r: Math.random() * 1.6 + .4, tw: Math.random() * 6.28}));
 
-function resize(){
-  DPR=window.devicePixelRatio||1;
-  const w=innerWidth, h=innerHeight;
-  canvas.style.width=w+"px";
-  canvas.style.height=h+"px";
-  canvas.width=w*DPR;
-  canvas.height=h*DPR;
-  ctx.setTransform(DPR,0,0,DPR,0,0);
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2); // tope: rendimiento en móvil
+  W = innerWidth; H = innerHeight;
+  canvas.style.width = W + "px";
+  canvas.style.height = H + "px";
+  canvas.width = Math.round(W * DPR);
+  canvas.height = Math.round(H * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  bird.w = bird.h = Math.max(44, Math.min(84, W * 0.12)); // antes: 12% sin tope (gigante en escritorio)
+  bird.x = Math.min(bird.x || W * 0.15, W * 0.4);
+  bird.y = Math.max(0, Math.min(bird.y || H * 0.5, H - bird.h));
+  if (!playing) draw();
 }
-resize();
-addEventListener("resize",resize);
+addEventListener("resize", resize);
 
-/* ====== IMÁGENES ====== */
-const birdImg=new Image();
-birdImg.src="tela transpartente.png";
+/* Imágenes originales del repo. Si alguna no existe, se dibuja el reemplazo
+   cósmico en canvas en vez de dejar el hueco (y drawImage con imagen rota
+   puede lanzar error y matar el loop). */
+function loadImg(src) { const i = new Image(); i.src = encodeURI(src); return i; }
+const birdImg   = loadImg("tela transpartente.png");
+const pillarImg = loadImg("pilar  3.png");
+const moonImg   = loadImg("luna.png");
+const ok = img => img.complete && img.naturalWidth > 0;
 
-const pillarImg=new Image();
-pillarImg.src="pilar  3.png";
+let playing = false, paused = false;
+let score = 0, level = 1, best = 0;
+try { best = parseInt(localStorage.getItem("blackmoonFlapBest") || "0", 10) || 0; } catch (e) {}
+const gravity = 0.25;
+let speed = 2, speedScale = 1;
+let pillars = [], spawnTimer = 0, spawnGap = 1400;
+let bird = {x: 0, y: 0, w: 70, h: 70, vy: 0};
+let particles = [];
+let rafId = 0, last = 0;
 
-const moonImg=new Image();
-moonImg.src="luna.png";
+const menu = document.getElementById("menu");
+const overlay = document.getElementById("overlay");
+const scoreEl = document.getElementById("score");
+const levelEl = document.getElementById("level");
+const goScore = document.getElementById("goScore");
+const goBest = document.getElementById("goBest");
+const menuMusic = document.getElementById("menuMusic");
+const menuMusicToggle = document.getElementById("menuMusicToggle");
+const tracks = [document.getElementById("music1"), document.getElementById("music2")];
+const pauseBtn = document.getElementById("pauseBtn");
+menuMusic.volume = 0.6; tracks.forEach(t => t.volume = 0.7);
+let currentTrack = null;
 
-/* ====== VARIABLES ====== */
-let playing=false;
-let score=0,level=1;
-let gravity=0.25;
-let speed=2, speedScale=1;
-let pillars=[];
-let spawnTimer=0,spawnGap=1400;
+function playTrackForLevel() {
+  const t = tracks[Math.floor((level - 1) / 3) % tracks.length];
+  if (currentTrack === t && !t.paused) return;
+  tracks.forEach(x => { if (x !== t) x.pause(); });
+  currentTrack = t;
+  t.play().catch(() => {}); // si el archivo no está, el juego sigue en silencio
+}
 
-let bird={x:0,y:0,w:70,h:70,vy:0};
-const particles=[];
-
-/* ====== ELEMENTOS ====== */
-const menu=document.getElementById("menu");
-const overlay=document.getElementById("overlay");
-const startBtn=document.getElementById("startBtn");
-const retryBtn=document.getElementById("retryBtn");
-const scoreEl=document.getElementById("score");
-const levelEl=document.getElementById("level");
-const goScore=document.getElementById("goScore");
-const menuMusic=document.getElementById("menuMusic");
-const menuMusicToggle=document.getElementById("menuMusicToggle");
-const music1=document.getElementById("music1");
-
-/* ====== CONTROLES ====== */
-startBtn.onclick=startGame;
-retryBtn.onclick=()=>{overlay.classList.remove("show");startGame();};
-canvas.addEventListener("mousedown", flap);
-canvas.addEventListener("touchstart",(e)=>{e.preventDefault();flap();},{passive:false});
-document.addEventListener("keydown",(e)=>{if(e.code==="Space") flap();});
-
-menuMusicToggle.onchange=()=>{
-  if(menuMusicToggle.checked) menuMusic.play();
+document.getElementById("startBtn").addEventListener("click", startGame);
+document.getElementById("retryBtn").addEventListener("click", () => { overlay.classList.remove("show"); startGame(); });
+canvas.addEventListener("pointerdown", e => { e.preventDefault(); flap(); });
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" || e.code === "ArrowUp") {
+    e.preventDefault();               // sin scroll ni re-disparar el botón enfocado
+    if (e.repeat) return;             // mantener pulsado no vuela solo
+    if (playing && !paused) flap();
+    else if (!playing && menu.style.display !== "none") startGame();
+    else if (!playing && overlay.classList.contains("show")) { overlay.classList.remove("show"); startGame(); }
+  }
+  if (e.code === "KeyP" && playing) togglePause();
+});
+menuMusicToggle.addEventListener("change", () => {
+  if (menuMusicToggle.checked) menuMusic.play().catch(() => {});
   else menuMusic.pause();
-};
+});
+pauseBtn.addEventListener("click", togglePause);
+document.addEventListener("visibilitychange", () => { if (document.hidden && playing && !paused) togglePause(); });
 
-/* ====== INICIO ====== */
-menuMusic.volume=0.6;
-menuMusic.play().catch(()=>{});
+function togglePause() {
+  paused = !paused;
+  pauseBtn.textContent = paused ? "▶" : "⏸";
+  if (paused) { cancelAnimationFrame(rafId); if (currentTrack) currentTrack.pause(); }
+  else { last = performance.now(); if (currentTrack) currentTrack.play().catch(() => {}); rafId = requestAnimationFrame(loop); }
+}
 
-/* ====== FUNCIONES ====== */
-function startGame(){
-  score=0;level=1;speedScale=1;
-  pillars=[];spawnTimer=0;
-  playing=true;
+function startGame() {
+  cancelAnimationFrame(rafId); // antes: doble clic = dos loops = doble velocidad
+  score = 0; level = 1; speedScale = 1; spawnGap = 1400; // spawnGap no se reiniciaba
+  pillars = []; particles = []; spawnTimer = 0;
+  playing = true; paused = false;
+  pauseBtn.textContent = "⏸"; pauseBtn.style.display = "block";
   overlay.classList.remove("show");
-  menu.style.display="none";
-
-  const w=canvas.width/DPR, h=canvas.height/DPR;
-  bird.x=w*0.15;
-  bird.y=h*0.5;
-  bird.w=w*0.12;
-  bird.h=bird.w;
-  bird.vy=0;
-
-  music1.currentTime=0;
-  music1.play().catch(()=>{});
+  menu.style.display = "none";
+  bird.x = W * 0.15; bird.y = H * 0.5; bird.vy = 0;
+  updateHUD(); // antes el marcador conservaba los puntos de la partida anterior
   menuMusic.pause();
-
-  last=performance.now();
-  requestAnimationFrame(loop);
+  tracks.forEach(t => t.currentTime = 0);
+  currentTrack = null;
+  playTrackForLevel();
+  last = performance.now();
+  rafId = requestAnimationFrame(loop);
 }
 
-function flap(){
-  if(!playing) return;
-  bird.vy=-8;
-
-  // ⭐ partículas moradas
-  for(let i=0;i<14;i++){
-    particles.push({
-      x:bird.x+bird.w/2,
-      y:bird.y+bird.h/2,
-      vx:(Math.random()*2-1),
-      vy:(Math.random()*2-1.5),
-      size:4+Math.random()*4,
-      alpha:1
-    });
+function flap() {
+  if (!playing || paused) return;
+  bird.vy = -8;
+  for (let i = 0; i < 14; i++) {
+    particles.push({x: bird.x + bird.w / 2, y: bird.y + bird.h / 2,
+      vx: Math.random() * 2 - 1, vy: Math.random() * 2 - 1.5,
+      size: 4 + Math.random() * 4, alpha: 1});
   }
 }
 
-function spawnPillar(){
-  const h=canvas.height/DPR;
-  let gap=h*0.45;  // separación mayor
-  let topH=Math.random()*(h*0.40)+40;
-
-  pillars.push({
-    x:(canvas.width/DPR)+40,
-    top:topH,
-    bottom:topH+gap,
-    w:120,
-    passed:false
-  });
+function spawnPillar() {
+  const gap = Math.max(190, H * 0.42);
+  const margin = 50;
+  const topH = margin + Math.random() * Math.max(10, H - gap - margin * 2);
+  pillars.push({x: W + 40, top: topH, bottom: topH + gap,
+                w: Math.max(72, Math.min(120, W * 0.22)), passed: false}); // ancho según pantalla
 }
 
-function updateParticles(dt){
-  for(let p of particles){
-    p.x+=p.vx*(dt/16);
-    p.y+=p.vy*(dt/16);
-    p.vy+=0.05;
-    p.alpha-=0.02;
-  }
-  particles.splice(0,particles.length, ...particles.filter(p=>p.alpha>0));
-}
+function loop(t) {
+  if (!playing || paused) return;
+  const dt = Math.min(t - last, 50); // tope: volver de otra pestaña no teletransporta
+  last = t;
+  const step = dt / 16.7;
 
-/* ====== LOOP ====== */
-let last=0;
-function loop(t){
-  if(!playing) return;
-  let dt=t-last; last=t;
+  bird.vy = Math.min(bird.vy + gravity * step, 12);
+  bird.y += bird.vy * step;
+  const move = speed * speedScale * step;
 
-  let w=canvas.width/DPR, h=canvas.height/DPR;
+  spawnTimer += dt;
+  if (spawnTimer >= spawnGap) { spawnTimer = 0; spawnPillar(); }
 
-  bird.vy+=gravity*(dt/16);
-  bird.y+=bird.vy*(dt/16);
+  for (const p of pillars) p.x -= move;
+  pillars = pillars.filter(p => p.x + p.w > -40);
 
-  let move=speed*speedScale*(dt/16);
-
-  spawnTimer+=dt;
-  if(spawnTimer>=spawnGap){
-    spawnTimer=0;
-    spawnPillar();
-  }
-
-  for(let p of pillars) p.x-=move;
-  pillars=pillars.filter(p=>p.x+p.w>-40);
-
-  for(let p of pillars){
-    if(!p.passed && p.x+p.w<bird.x){
-      p.passed=true;
-      score++;
-      updateHUD();
-      updateLevel();
+  // caja de colisión reducida: la imagen cuadrada completa castigaba de más
+  const pad = bird.w * 0.18;
+  const bx = bird.x + pad, bw = bird.w - pad * 2;
+  const by = bird.y + pad, bh = bird.h - pad * 2;
+  for (const p of pillars) {
+    if (!p.passed && p.x + p.w < bird.x) {
+      p.passed = true; score++;
+      updateLevel(); updateHUD();
     }
-    if(
-      bird.x+bird.w>p.x &&
-      bird.x<p.x+p.w &&
-      (bird.y<p.top || bird.y+bird.h>p.bottom)
-    ){
-      return gameOver();
-    }
+    if (bx + bw > p.x && bx < p.x + p.w && (by < p.top || by + bh > p.bottom)) return gameOver();
   }
-  if(bird.y<0||bird.y+bird.h>h) return gameOver();
+  if (bird.y < -bird.h * 0.4 || bird.y + bird.h > H) return gameOver();
 
-  updateParticles(dt);
-  draw(w,h);
-  requestAnimationFrame(loop);
+  for (const p of particles) { p.x += p.vx * step; p.y += p.vy * step; p.vy += 0.05 * step; p.alpha -= 0.02 * step; }
+  particles = particles.filter(p => p.alpha > 0);
+
+  draw();
+  rafId = requestAnimationFrame(loop);
 }
 
-function updateHUD(){
-  scoreEl.textContent=score;
-  levelEl.textContent="Nivel "+level;
+function updateHUD() {
+  scoreEl.textContent = score;
+  levelEl.textContent = "Nivel " + level;
 }
-
-function updateLevel(){
-  let newLvl=Math.floor(score/5)+1;
-  if(newLvl!==level){
-    level=newLvl;
-    speedScale=1+(level-1)*0.10;
-    spawnGap=Math.max(900,1400-(level-1)*40);
-    updateHUD();
+function updateLevel() {
+  const newLvl = Math.floor(score / 5) + 1;
+  if (newLvl !== level) {
+    level = newLvl;
+    speedScale = 1 + (level - 1) * 0.10;
+    spawnGap = Math.max(900, 1400 - (level - 1) * 40);
+    playTrackForLevel();
   }
 }
 
-function draw(w,h){
-  ctx.clearRect(0,0,w,h);
-
-  let bg=ctx.createLinearGradient(0,0,0,h);
-  bg.addColorStop(0,"#020014");
-  bg.addColorStop(1,"#000");
-  ctx.fillStyle=bg;
-  ctx.fillRect(0,0,w,h);
-
-  // Luna
-  const lx=(Math.sin(performance.now()*0.0002)*0.4+0.5)*w*0.8;
-  ctx.drawImage(moonImg,lx,60,120,120);
-
-  // Pilares
-  for(let p of pillars){
-    ctx.drawImage(pillarImg,p.x,0,p.w,p.top);
-    ctx.drawImage(pillarImg,p.x,p.bottom,p.w,h-p.bottom);
-  }
-
-  // Partículas
-  for(let pt of particles){
-    ctx.globalAlpha=pt.alpha;
-    ctx.fillStyle="#b020ff";
-    ctx.beginPath();
-    ctx.arc(pt.x,pt.y,pt.size,0,Math.PI*2);
-    ctx.fill();
-  }
-  ctx.globalAlpha=1;
-
-  // BAILARINA
-  ctx.drawImage(birdImg,bird.x,bird.y,bird.w,bird.h);
+function drawPillar(x, y, w, h) {
+  if (h <= 0) return;
+  if (ok(pillarImg)) { ctx.drawImage(pillarImg, x, y, w, h); return; }
+  const g = ctx.createLinearGradient(x, 0, x + w, 0);
+  g.addColorStop(0, "#2e1065"); g.addColorStop(.5, "#7c3aed"); g.addColorStop(1, "#1e0a45");
+  ctx.fillStyle = g;
+  ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = "rgba(192,132,252,.8)"; ctx.lineWidth = 2;
+  ctx.strokeRect(x + 1, y + 1, w - 2, h - 2);
 }
 
-function gameOver(){
-  playing=false;
-  music1.pause();
-  menuMusic.play().catch(()=>{});
+function draw() {
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, "#160838"); bg.addColorStop(1, "#070313");
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
 
-  goScore.textContent="Puntos: "+score;
+  const now = performance.now();
+  ctx.fillStyle = "#e9d5ff";
+  for (const s of stars) {
+    ctx.globalAlpha = .45 + .4 * Math.sin(now * 0.002 + s.tw);
+    ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  const lx = (Math.sin(now * 0.0002) * 0.4 + 0.5) * W * 0.8;
+  if (ok(moonImg)) ctx.drawImage(moonImg, lx, 60, 120, 120);
+  else { // luna creciente
+    ctx.fillStyle = "#fde68a";
+    ctx.beginPath(); ctx.arc(lx + 60, 110, 42, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#160838";
+    ctx.beginPath(); ctx.arc(lx + 82, 96, 38, 0, Math.PI * 2); ctx.fill();
+  }
+
+  for (const p of pillars) {
+    drawPillar(p.x, 0, p.w, p.top);
+    drawPillar(p.x, p.bottom, p.w, H - p.bottom);
+  }
+
+  for (const pt of particles) {
+    ctx.globalAlpha = Math.max(0, pt.alpha);
+    ctx.fillStyle = "#c084fc";
+    ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  if (ok(birdImg)) ctx.drawImage(birdImg, bird.x, bird.y, bird.w, bird.h);
+  else { // bailarina cósmica de reemplazo: orbe morado con luna
+    const cx = bird.x + bird.w / 2, cy = bird.y + bird.h / 2, r = bird.w / 2;
+    const g = ctx.createRadialGradient(cx - r * .3, cy - r * .3, r * .2, cx, cy, r);
+    g.addColorStop(0, "#e9d5ff"); g.addColorStop(.55, "#a855f7"); g.addColorStop(1, "#4c1d95");
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(cx, cy, r * .82, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fde68a";
+    ctx.beginPath(); ctx.arc(cx, cy, r * .38, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#7c3aed";
+    ctx.beginPath(); ctx.arc(cx + r * .16, cy - r * .12, r * .32, 0, Math.PI * 2); ctx.fill();
+  }
+}
+
+function gameOver() {
+  playing = false;
+  pauseBtn.style.display = "none";
+  tracks.forEach(t => t.pause());
+  if (menuMusicToggle.checked) menuMusic.play().catch(() => {});
+  if (score > best) {
+    best = score;
+    try { localStorage.setItem("blackmoonFlapBest", String(best)); } catch (e) {}
+  }
+  goScore.textContent = "Puntos: " + score + " · Nivel " + level;
+  goBest.textContent = "Récord: " + best;
   overlay.classList.add("show");
+  draw();
 }
 
+resize();
+updateHUD();
+draw();
+/* La música del menú ya no se intenta reproducir al cargar (el navegador la
+   bloquea sin interacción); arranca con el primer toque si está activada. */
+document.addEventListener("pointerdown", function once() {
+  if (!playing && menuMusicToggle.checked) menuMusic.play().catch(() => {});
+  document.removeEventListener("pointerdown", once);
+});
 </script>
 </body>
 </html>
-

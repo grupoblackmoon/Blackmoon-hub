@@ -2,263 +2,239 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>2048 Ilimited</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2048 Ilimitado — Blackmoon</title>
 <style>
-*{box-sizing:border-box}
-
-html,body{
-  margin:0;
-  height:100%;
-  font-family:Arial,system-ui;
-  background:linear-gradient(180deg,#071021,#131f3b);
-  color:#fff;
-  overflow:hidden;
-  touch-action:none;
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:system-ui,Arial,sans-serif;color:#f3e8ff}
+body{
+  background:radial-gradient(900px 500px at 85% -10%,#3b1470 0%,transparent 60%),
+             radial-gradient(700px 500px at 0% 110%,#1e0a45 0%,transparent 55%),
+             linear-gradient(180deg,#0a0618,#120826 60%,#070313);
+  min-height:100dvh;display:flex;flex-direction:column;
 }
-
-.container{
-  max-width:900px;
-  margin:auto;
-  padding:14px;
-  padding-bottom:90px;
-}
-
-.header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-
-.title{font-size:22px;font-weight:bold}
-
-.controls{display:flex;gap:10px}
-
-.scoreBox{
-  background:rgba(255,255,255,.1);
-  padding:6px 10px;
-  border-radius:8px;
-  font-size:12px;
-  text-align:center;
-}
-
-.btn{
-  background:rgba(255,255,255,.15);
-  border:none;
-  border-radius:8px;
-  padding:8px 12px;
-  color:#fff;
-}
-
-.gameArea{
-  margin:20px auto;
-  max-width:360px;
-  aspect-ratio:1/1;
-  background:rgba(255,255,255,.05);
-  padding:10px;
-  border-radius:12px;
-  touch-action:none;
-}
-
-.board{
-  width:100%;
-  height:100%;
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  grid-template-rows:repeat(4,1fr);
-  gap:8px;
-}
-
-.cell{
-  background:rgba(255,255,255,.1);
-  border-radius:8px;
-  position:relative;
-}
-
-.tile{
-  position:absolute;
-  inset:0;
-  border-radius:8px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:26px;
-  font-weight:bold;
-  background:linear-gradient(145deg,#7c3aed,#ec4899);
-}
-
-.footer{
-  position:fixed;
-  bottom:0;
-  left:0;
-  width:100%;
-  height:70px;
-  background:rgba(10,15,35,.95);
-  display:flex;
-  justify-content:space-around;
-  align-items:center;
-  font-size:12px;
-}
-
-.footer a{
-  color:#fff;
-  text-decoration:none;
-  text-align:center;
-}
-
-.footer span{font-size:18px;display:block}
+.container{width:100%;max-width:520px;margin:auto;padding:14px 14px 8px;flex:1}
+.header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.title{font-size:24px;font-weight:800;letter-spacing:.5px}
+.title .moon{color:#c084fc}
+.controls{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.scoreBox{background:rgba(124,58,237,.16);border:1px solid rgba(168,85,247,.4);padding:6px 12px;border-radius:10px;font-size:11px;text-align:center;min-width:64px}
+.scoreBox span{font-size:17px;font-weight:700;display:block}
+.btn{background:rgba(124,58,237,.22);border:1px solid rgba(168,85,247,.6);border-radius:10px;padding:8px 14px;color:#fff;font-size:15px;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
+.btn:active{transform:scale(.97)}
+.hint{opacity:.75;font-size:13px;margin:10px 2px 0}
+.gameArea{position:relative;margin:16px auto;width:min(92vw,420px);aspect-ratio:1/1;background:rgba(124,58,237,.10);border:1px solid rgba(168,85,247,.35);padding:10px;border-radius:16px;touch-action:none;box-shadow:0 10px 34px rgba(124,58,237,.30)}
+.board{width:100%;height:100%;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:8px}
+.cell{background:rgba(255,255,255,.06);border-radius:10px;position:relative}
+.tile{position:absolute;inset:0;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;animation:pop .14s ease-out}
+@keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
+.t2{background:linear-gradient(145deg,#4c1d95,#312e81)} .t4{background:linear-gradient(145deg,#6d28d9,#4338ca)}
+.t8{background:linear-gradient(145deg,#7c3aed,#6d28d9)} .t16{background:linear-gradient(145deg,#9333ea,#7c3aed)}
+.t32{background:linear-gradient(145deg,#a855f7,#9333ea)} .t64{background:linear-gradient(145deg,#c026d3,#a21caf)}
+.t128{background:linear-gradient(145deg,#db2777,#c026d3)} .t256{background:linear-gradient(145deg,#ec4899,#db2777)}
+.t512{background:linear-gradient(145deg,#f472b6,#ec4899)} .t1024{background:linear-gradient(145deg,#fbbf24,#f59e0b);color:#451a03}
+.t2048{background:linear-gradient(145deg,#fde68a,#fbbf24);color:#451a03;box-shadow:0 0 22px rgba(251,191,36,.8)}
+.tbig{background:linear-gradient(145deg,#fff7ed,#fde68a);color:#451a03;box-shadow:0 0 26px rgba(253,230,138,.9)}
+.overlay{position:absolute;inset:0;border-radius:16px;background:rgba(7,3,19,.82);backdrop-filter:blur(4px);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px;z-index:5}
+.overlay.show{display:flex}
+.overlay h2{margin:0;font-size:28px}
+.footer{padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(10,6,24,.9);border-top:1px solid rgba(168,85,247,.35);display:flex;justify-content:space-around;align-items:center;font-size:12px;gap:8px;flex-wrap:wrap}
+.footer a{color:#f3e8ff;text-decoration:none;text-align:center;min-height:44px;display:flex;flex-direction:column;justify-content:center}
+.footer .ico{font-size:18px;display:block}
+.footer .hashtag{color:#c084fc;font-weight:700}
 </style>
 </head>
-
 <body>
-
 <div class="container">
   <div class="header">
-    <div class="title">2048 ILIMITED</div>
+    <div class="title"><span class="moon">☾</span> 2048 ILIMITADO</div>
     <div class="controls">
-      <div class="scoreBox">Score<br><span id="score">0</span></div>
-      <button class="btn" id="newBtn">Nuevo</button>
+      <div class="scoreBox">Puntos<span id="score">0</span></div>
+      <div class="scoreBox">Récord<span id="best">0</span></div>
+      <button class="btn" id="newBtn" type="button">Nuevo</button>
     </div>
   </div>
-
-  <div class="gameArea">
-    <div id="board" class="board"></div>
+  <p class="hint">Desliza o usa flechas / WASD. Junta fichas iguales hasta llegar a 2048… y sigue, es ilimitado.</p>
+  <div class="gameArea" id="gameArea">
+    <div id="board" class="board" aria-label="Tablero 2048"></div>
+    <div class="overlay" id="overlay">
+      <h2 id="ovTitle">Sin movimientos</h2>
+      <p id="ovText"></p>
+      <div>
+        <button class="btn" id="keepBtn" type="button" style="display:none">Seguir jugando</button>
+        <button class="btn" id="againBtn" type="button">Jugar otra vez</button>
+      </div>
+    </div>
   </div>
 </div>
 
 <footer class="footer">
-  <a href="https://open.spotify.com/show/1Jw4Vem2XkNuCG9pKqHRXy?si=712fa19013e84f38"><span>🎧</span>Podcast</a>
-  <a href="https://charly336.github.io/BLACKMOON-WEB/Games%20List.html"><span>🎮</span>Juegos</a>
-
+  <a href="Games List.html"><span class="ico">🎮</span>← Juegos</a>
+  <a href="https://open.spotify.com/show/1Jw4Vem2XkNuCG9pKqHRXy?si=712fa19013e84f38" target="_blank" rel="noopener"><span class="ico">🎧</span>Podcast</a>
+  <span class="hashtag">#GrupoBlackMoon</span>
 </footer>
 
 <script>
-const size=4;
-let board=[],score=0;
+"use strict";
+const size = 4;
+let board = [], score = 0, over = false, wonShown = false;
+let best = 0;
+try { best = parseInt(localStorage.getItem("blackmoon2048Best") || "0", 10) || 0; } catch (e) { /* sin storage */ }
 
-const boardEl=document.getElementById("board");
-const scoreEl=document.getElementById("score");
-const newBtn=document.getElementById("newBtn");
+const boardEl = document.getElementById("board");
+const gameArea = document.getElementById("gameArea");
+const scoreEl = document.getElementById("score");
+const bestEl = document.getElementById("best");
+const overlay = document.getElementById("overlay");
+const ovTitle = document.getElementById("ovTitle");
+const ovText = document.getElementById("ovText");
+const keepBtn = document.getElementById("keepBtn");
 
-function init(){
-  board=Array.from({length:size},()=>Array(size).fill(0));
-  score=0;
+function init() {
+  board = Array.from({length: size}, () => Array(size).fill(0));
+  score = 0; over = false; wonShown = false;
+  overlay.classList.remove("show");
   spawn(); spawn();
   render();
 }
 
-function spawn(){
-  const empty=[];
-  for(let r=0;r<size;r++)
-    for(let c=0;c<size;c++)
-      if(board[r][c]===0) empty.push([r,c]);
-  if(!empty.length) return;
-  const [r,c]=empty[Math.floor(Math.random()*empty.length)];
-  board[r][c]=Math.random()<0.9?2:4;
+function spawn() {
+  const empty = [];
+  for (let r = 0; r < size; r++)
+    for (let c = 0; c < size; c++)
+      if (board[r][c] === 0) empty.push([r, c]);
+  if (!empty.length) return;
+  const [r, c] = empty[Math.floor(Math.random() * empty.length)];
+  board[r][c] = Math.random() < 0.9 ? 2 : 4;
 }
 
-function slide(row){
-  row=row.filter(v=>v);
-  for(let i=0;i<row.length-1;i++){
-    if(row[i]===row[i+1]){
-      row[i]*=2;
-      score+=row[i];
-      row[i+1]=0;
+/* Desliza y fusiona una fila hacia la izquierda.
+   Una ficha fusionada no se vuelve a fusionar en el mismo movimiento. */
+function slide(row) {
+  const vals = row.filter(v => v);
+  const out = [];
+  for (let i = 0; i < vals.length; i++) {
+    if (i + 1 < vals.length && vals[i] === vals[i + 1]) {
+      const merged = vals[i] * 2;
+      out.push(merged);
+      score += merged;
+      i++; // salta la ficha consumida
+    } else {
+      out.push(vals[i]);
     }
   }
-  return row.filter(v=>v);
+  while (out.length < size) out.push(0);
+  return out;
 }
 
-function move(dir){
-  let moved=false;
-  if(dir==="left"){
-    for(let r=0;r<size;r++){
-      let row=slide(board[r]);
-      while(row.length<size) row.push(0);
-      if(row.toString()!=board[r].toString()) moved=true;
-      board[r]=row;
+function move(dir) {
+  if (over) return;
+  const before = JSON.stringify(board);
+  for (let i = 0; i < size; i++) {
+    let line = [];
+    for (let j = 0; j < size; j++) {
+      if (dir === "left")  line.push(board[i][j]);
+      if (dir === "right") line.push(board[i][size - 1 - j]);
+      if (dir === "up")    line.push(board[j][i]);
+      if (dir === "down")  line.push(board[size - 1 - j][i]);
+    }
+    line = slide(line);
+    for (let j = 0; j < size; j++) {
+      if (dir === "left")  board[i][j] = line[j];
+      if (dir === "right") board[i][size - 1 - j] = line[j];
+      if (dir === "up")    board[j][i] = line[j];
+      if (dir === "down")  board[size - 1 - j][i] = line[j];
     }
   }
-  if(dir==="right"){
-    for(let r=0;r<size;r++){
-      let row=slide(board[r].slice().reverse());
-      while(row.length<size) row.push(0);
-      row=row.reverse();
-      if(row.toString()!=board[r].toString()) moved=true;
-      board[r]=row;
-    }
-  }
-  if(dir==="up"){
-    for(let c=0;c<size;c++){
-      let col=[];
-      for(let r=0;r<size;r++) col.push(board[r][c]);
-      col=slide(col);
-      while(col.length<size) col.push(0);
-      for(let r=0;r<size;r++){
-        if(board[r][c]!=col[r]) moved=true;
-        board[r][c]=col[r];
-      }
-    }
-  }
-  if(dir==="down"){
-    for(let c=0;c<size;c++){
-      let col=[];
-      for(let r=0;r<size;r++) col.push(board[r][c]);
-      col=slide(col.reverse());
-      while(col.length<size) col.push(0);
-      col=col.reverse();
-      for(let r=0;r<size;r++){
-        if(board[r][c]!=col[r]) moved=true;
-        board[r][c]=col[r];
-      }
-    }
-  }
-  if(moved){spawn(); render();}
+  if (JSON.stringify(board) === before) return; // nada se movió: no nace ficha
+  spawn();
+  render();
+  checkEnd();
 }
 
-function render(){
-  boardEl.innerHTML="";
-  scoreEl.textContent=score;
-  for(let r=0;r<size;r++){
-    for(let c=0;c<size;c++){
-      const cell=document.createElement("div");
-      cell.className="cell";
-      boardEl.appendChild(cell);
-      if(board[r][c]){
-        const tile=document.createElement("div");
-        tile.className="tile";
-        tile.textContent=board[r][c];
+function hasMoves() {
+  for (let r = 0; r < size; r++)
+    for (let c = 0; c < size; c++) {
+      if (board[r][c] === 0) return true;
+      if (c + 1 < size && board[r][c] === board[r][c + 1]) return true;
+      if (r + 1 < size && board[r][c] === board[r + 1][c]) return true;
+    }
+  return false;
+}
+
+function checkEnd() {
+  const max = Math.max(...board.flat());
+  if (max >= 2048 && !wonShown) {
+    wonShown = true;
+    ovTitle.textContent = "☾ ¡Llegaste a 2048!";
+    ovText.textContent = "Puntos: " + score + ". Es ilimitado: puedes seguir.";
+    keepBtn.style.display = "";
+    overlay.classList.add("show");
+    return;
+  }
+  if (!hasMoves()) {
+    over = true;
+    ovTitle.textContent = "Sin movimientos";
+    ovText.textContent = "Puntos: " + score + " · Récord: " + best;
+    keepBtn.style.display = "none";
+    overlay.classList.add("show");
+  }
+}
+
+function render() {
+  if (score > best) {
+    best = score;
+    try { localStorage.setItem("blackmoon2048Best", String(best)); } catch (e) {}
+  }
+  scoreEl.textContent = score;
+  bestEl.textContent = best;
+  boardEl.innerHTML = "";
+  const cellPx = boardEl.clientWidth / size;
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
+      const cell = document.createElement("div");
+      cell.className = "cell";
+      const v = board[r][c];
+      if (v) {
+        const tile = document.createElement("div");
+        tile.className = "tile " + (v > 2048 ? "tbig" : "t" + v);
+        tile.textContent = v;
+        // la fuente se achica con números largos y con el tamaño real de celda
+        const digits = String(v).length;
+        tile.style.fontSize = Math.max(13, Math.min(cellPx * 0.42, cellPx * 1.5 / digits)) + "px";
         cell.appendChild(tile);
       }
+      boardEl.appendChild(cell);
     }
   }
 }
 
-/* TOUCH */
-let sx=null,sy=null;
-boardEl.addEventListener("touchstart",e=>{
-  const t=e.touches[0]; sx=t.clientX; sy=t.clientY;
-},{passive:false});
+/* Táctil y ratón con Pointer Events (antes: solo touch en el tablero,
+   sin preventDefault y sin soporte de ratón en escritorio) */
+let sx = null, sy = null;
+gameArea.addEventListener("pointerdown", e => { sx = e.clientX; sy = e.clientY; });
+gameArea.addEventListener("pointerup", e => {
+  if (sx === null) return;
+  const dx = e.clientX - sx, dy = e.clientY - sy;
+  sx = sy = null;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+  if (Math.abs(dx) > Math.abs(dy)) move(dx > 0 ? "right" : "left");
+  else move(dy > 0 ? "down" : "up");
+});
+gameArea.addEventListener("pointercancel", () => { sx = sy = null; });
 
-boardEl.addEventListener("touchend",e=>{
-  const t=e.changedTouches[0];
-  const dx=t.clientX-sx, dy=t.clientY-sy;
-  if(Math.abs(dx)<30 && Math.abs(dy)<30) return;
-  Math.abs(dx)>Math.abs(dy)
-    ? move(dx>0?"right":"left")
-    : move(dy>0?"down":"up");
-},{passive:false});
-
-/* TECLADO */
-window.addEventListener("keydown",e=>{
-  const m={37:"left",38:"up",39:"right",40:"down"};
-  if(m[e.keyCode]) move(m[e.keyCode]);
+/* Teclado: e.key moderno (keyCode está deprecado), WASD y sin scroll de página */
+window.addEventListener("keydown", e => {
+  const m = {ArrowLeft:"left", ArrowRight:"right", ArrowUp:"up", ArrowDown:"down",
+             a:"left", d:"right", w:"up", s:"down", A:"left", D:"right", W:"up", S:"down"};
+  if (m[e.key]) { e.preventDefault(); move(m[e.key]); }
 });
 
-newBtn.onclick=init;
+document.getElementById("newBtn").addEventListener("click", init);
+document.getElementById("againBtn").addEventListener("click", init);
+keepBtn.addEventListener("click", () => overlay.classList.remove("show"));
+window.addEventListener("resize", render);
 init();
 </script>
-
 </body>
 </html>

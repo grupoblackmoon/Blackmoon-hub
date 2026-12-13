@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ruleta de danza aérea de Blackmoon Games: gira y realiza la figura o reto que te toque.">
+  <meta name="theme-color" content="#07070b">
   <title>🎪 Ruleta Danza Aérea 🎪</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root{
       --bg-externo: radial-gradient(circle at top, #1a0026, #000);
@@ -13,7 +18,8 @@
       --texto: #ffffff;
     }
 
-    *{box-sizing:border-box; font-family:Arial, Helvetica, sans-serif;}
+    *{box-sizing:border-box;}
+    body{font-family:'Montserrat',Arial,Helvetica,sans-serif;}
 
     body{
       margin:0;
@@ -22,57 +28,66 @@
       min-height:100vh;
       display:flex;
       flex-direction:column;
+      overflow-x:hidden;
     }
 
     header{
-      padding:20px;
+      padding:20px 16px 4px;
       text-align:center;
-      font-size:1.5rem;
+      font-family:'Space Grotesk','Montserrat',sans-serif;
+      font-size:clamp(1.3rem,5vw,1.5rem);
       letter-spacing:2px;
+      position:relative;
+      z-index:1;
     }
 
     .layout{
       flex:1;
       display:flex;
       gap:30px;
-      padding:30px;
+      padding:clamp(16px,4vw,30px);
       align-items:flex-start;
       justify-content:center;
+      position:relative;
+      z-index:1;
+      width:100%;
     }
 
     .zona-juego{
       background: var(--bg-juego);
-      padding:30px;
+      padding:clamp(18px,5vw,30px);
       border-radius:20px;
       box-shadow:0 0 40px rgba(184,92,255,0.4);
+      max-width:100%;
     }
 
     .ruleta-container{
       position:relative;
-      width:320px;
-      height:320px;
+      width:min(320px,80vw);
+      aspect-ratio:1;
       margin:auto;
     }
 
+    /* Flecha a la derecha apuntando HACIA la ruleta (antes apuntaba hacia afuera) */
     .flecha{
       position:absolute;
       top:50%;
-      right:-28px;
+      right:-16px;
       transform:translateY(-50%);
       width:0;
       height:0;
-      border-top:18px solid transparent;
-      border-bottom:18px solid transparent;
-      border-left:32px solid red;
+      border-top:15px solid transparent;
+      border-bottom:15px solid transparent;
+      border-right:26px solid red;
       z-index:20;
     }
 
     .flecha::after{
       content:'SELECCIÓN';
       position:absolute;
-      right:-4px;
-      top:50%;
-      transform:translate(100%, -50%);
+      top:-24px;
+      left:50%;
+      transform:translateX(-50%);
       font-size:10px;
       color:red;
       font-weight:bold;
@@ -80,19 +95,8 @@
       white-space:nowrap;
     }
 
-    .flecha::after{
-      content:'SELECCIÓN';
-      position:absolute;
-      top:-22px;
-      left:50%;
-      transform:translateX(-50%);
-      font-size:10px;
-      color:red;
-      font-weight:bold;
-      letter-spacing:1px;
-    }
-
     canvas{
+      display:block;
       width:100%;
       height:100%;
       border-radius:50%;
@@ -103,52 +107,87 @@
       top:50%;
       left:50%;
       transform:translate(-50%, -50%);
-      width:90px;
-      height:90px;
+      width:28%;
+      aspect-ratio:1;
+      min-width:72px;
       border-radius:50%;
       border:none;
       cursor:pointer;
       background: radial-gradient(circle, var(--color-secundario), var(--color-primario));
       color:#000;
+      font-family:inherit;
       font-weight:bold;
       text-transform:uppercase;
       box-shadow:0 0 25px rgba(0,224,255,0.8);
+      touch-action:manipulation;
+    }
+    .btn-girar:disabled{opacity:.65;cursor:wait;}
+    .btn-girar:focus-visible{outline:3px solid #fff;outline-offset:3px;}
+
+    .modo{
+      margin-top:18px;
+      text-align:center;
+      font-size:.95rem;
+    }
+    .modo select{
+      font-family:inherit;
+      font-size:1rem; /* 16px: evita zoom automático en iOS */
+      padding:8px 10px;
+      border-radius:10px;
+      border:1px solid rgba(184,92,255,.6);
+      background:#1b002b;
+      color:#fff;
+      min-height:44px;
     }
 
     .resultado{
-      margin-top:25px;
+      margin-top:20px;
       text-align:center;
+      min-height:3rem;
     }
 
     .resultado img{
-      max-width:140px;
+      max-width:min(140px,60vw);
+      height:auto;
+      border-radius:12px;
       margin-bottom:10px;
     }
 
     .promo{
       max-width:280px;
+      width:100%;
       text-align:center;
     }
 
     .promo img{
       width:100%;
+      height:auto;
       border-radius:20px;
       box-shadow:0 0 30px rgba(0,0,0,0.6);
     }
 
     footer{
       display:flex;
-      justify-content:space-around;
-      padding:20px;
+      flex-wrap:wrap;
+      gap:8px 18px;
+      justify-content:center;
+      align-items:center;
+      padding:16px 20px;
       background:rgba(0,0,0,0.6);
       backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      position:relative;
+      z-index:1;
+      text-align:center;
     }
 
     footer a{
       color:var(--color-secundario);
       text-decoration:none;
       font-weight:bold;
+      padding:10px 4px; /* área táctil cómoda en móvil */
     }
+    footer .hashtag{color:var(--color-primario);font-weight:700;}
 
     @media(max-width:900px){
       .layout{flex-direction:column; align-items:center;}
@@ -163,28 +202,38 @@
 
   <div class="zona-juego">
     <div class="ruleta-container">
-      <div class="flecha"></div>
-      <canvas id="ruleta" width="320" height="320"></canvas>
-      <button class="btn-girar" id="btnGirar">GIRAR</button>
+      <div class="flecha" aria-hidden="true"></div>
+      <canvas id="ruleta" width="320" height="320" role="img" aria-label="Ruleta de figuras de danza aérea"></canvas>
+      <button type="button" class="btn-girar" id="btnGirar">GIRAR</button>
     </div>
 
-    <div class="resultado" id="resultado">
+    <div class="modo">
+      <label for="modoSelect">Modo:</label>
+      <select id="modoSelect">
+        <option value="normal" selected>Normal</option>
+        <option value="castigo">Castigo</option>
+        <option value="entrenamiento">Entrenamiento</option>
+      </select>
+    </div>
+
+    <div class="resultado" id="resultado" aria-live="polite">
       <p>Resultado aparecerá aquí</p>
     </div>
   </div>
 
   <div class="promo">
-    <img src="Imagen de WhatsApp 2025-11-02 a las 17.12.14_83e6c797.jpg" alt="Mas juegos">
-    <p>Aerealista divirtete....</p>
+    <img src="Imagen%20de%20WhatsApp%202025-11-02%20a%20las%2017.12.14_83e6c797.jpg" alt="Imagen promocional de Blackmoon Games" loading="lazy" onerror="this.style.display='none'">
+    <p>Aerealista, ¡diviértete!</p>
   </div>
 
 </div>
 
 <footer>
-  <a href="https://charly336.github.io/BLACKMOON-WEB/Games%20List.html">Juegos</a>
-  <a href="https://charly336.github.io/BLACKMOON-WEB/PLATAFORMAS%20POD.HTML">Podcast</a>
-  <a href="https://charly336.github.io/BLACKMOON-WEB/Blackmoon%20music.html">Blackmoon music</a>
+  <a href="index.html">Inicio</a>
+  <a href="Games%20List.html">Juegos</a>
+  <a href="Blackmoon%20music.html">Blackmoon music</a>
   <a href="https://www.jotform.com/app/251536021952856">Nuestra App</a>
+  <span class="hashtag">#GrupoBlackMoon</span>
 </footer>
 
 <audio id="spinSound" src="spin.mp3" preload="auto"></audio>
@@ -195,9 +244,11 @@
 const canvas = document.getElementById('ruleta');
 const ctx = canvas.getContext('2d');
 const btnGirar = document.getElementById('btnGirar');
+const modoSelect = document.getElementById('modoSelect');
 
 let modo = 'normal'; // normal | castigo | entrenamiento
 let historial = [];
+let girando = false;
 
 const retos = {
   castigo: '10 segundos colgado en invertido',
@@ -221,14 +272,12 @@ const espacios = [
   { tipo:'imagen', texto:'5 subidas diferentes', img:'GPO BKM 2.jpg' },
   { tipo:'especial', texto:'TE SALVASTE 🎉' },
   { tipo:'imagen', texto:'scorpion cocodrilo', img:'da scorpion.jpg' },
-  { tipo:'scuad', texto:'scuad', img:'da scuad.jpg' },
+  // Antes tipo:'scuad' caía en la rama "especial" y nunca mostraba su imagen.
+  { tipo:'imagen', texto:'scuad', img:'da scuad.jpg' },
   { tipo:'imagen', texto:'split de pared', img:'split de pared.jpg' },
   { tipo:'imagen', texto:'abdominales de cabeza', img:'aerial black moon.jpg' },
   { tipo:'especial', texto:'REPITE FIGURA 🔁' }
   ];
-  
-  
-  
 
 const total = espacios.length;
 const angulo = (2 * Math.PI) / total;
@@ -236,6 +285,10 @@ let rotacion = 0;
 
 function dibujarRuleta(){
   ctx.clearRect(0,0,320,320);
+  ctx.save();
+  ctx.translate(160,160);
+  ctx.rotate(rotacion);
+  ctx.translate(-160,-160);
   for(let i=0;i<total;i++){
     ctx.beginPath();
     ctx.moveTo(160,160);
@@ -248,37 +301,54 @@ function dibujarRuleta(){
     ctx.rotate(angulo*i + angulo/2);
     ctx.textAlign='right';
     ctx.fillStyle='#fff';
-    ctx.font='12px Arial';
-    ctx.fillText(espacios[i].texto, 150, 5);
+    // Texto largo: letra más chica y ancho máximo para que no cruce el centro.
+    ctx.font = (espacios[i].texto.length > 18 ? '10px' : '12px') + ' Montserrat, Arial';
+    ctx.fillText(espacios[i].texto, 150, 5, 138);
     ctx.restore();
   }
+  ctx.restore();
 }
 
 dibujarRuleta();
 
+function reproducir(id){
+  const audio = document.getElementById(id);
+  if(!audio) return;
+  // Si el mp3 no existe o el navegador bloquea el audio, no romper el juego.
+  const p = audio.play();
+  if(p && p.catch) p.catch(()=>{});
+}
+
 function girar(){
-  document.getElementById('spinSound').play();
+  if(girando) return; // evitar giros simultáneos con doble toque/clic
+  girando = true;
+  btnGirar.disabled = true;
+  btnGirar.textContent = 'GIRANDO';
+  reproducir('spinSound');
+
   const vueltas = Math.random()*5 + 5;
-  const destino = rotacion + vueltas * 2 * Math.PI;
+  const rotacionInicial = rotacion;
+  const destino = rotacionInicial + vueltas * 2 * Math.PI;
   const inicio = performance.now();
   const duracion = 3000;
 
   function animar(t){
     const progreso = Math.min((t - inicio) / duracion, 1);
     const ease = 1 - Math.pow(1 - progreso, 3);
-    rotacion = rotacion + (destino - rotacion) * ease;
-
-    ctx.save();
-    ctx.translate(160,160);
-    ctx.rotate(rotacion);
-    ctx.translate(-160,-160);
+    // Antes: rotacion se recalculaba sobre sí misma cada frame, la ruleta
+    // se frenaba antes de tiempo y nunca llegaba al destino calculado.
+    rotacion = rotacionInicial + (destino - rotacionInicial) * ease;
     dibujarRuleta();
-    ctx.restore();
 
     if(progreso < 1){
       requestAnimationFrame(animar);
     } else {
-      document.getElementById('stopSound').play();
+      rotacion = destino;
+      dibujarRuleta();
+      girando = false;
+      btnGirar.disabled = false;
+      btnGirar.textContent = 'GIRAR';
+      reproducir('stopSound');
       mostrarResultado();
     }
   }
@@ -286,35 +356,54 @@ function girar(){
   requestAnimationFrame(animar);
 }
 
+function indiceSeleccionado(){
+  // La flecha está a la derecha (ángulo 0); se busca el segmento bajo ella.
+  const vuelta = 2 * Math.PI;
+  const posicion = ((-rotacion) % vuelta + vuelta) % vuelta;
+  return Math.floor(posicion / angulo) % total;
+}
+
 function mostrarResultado(){
-  const index = Math.floor(((2*Math.PI - (rotacion % (2*Math.PI))) / (2*Math.PI)) * total) % total;
-  const res = espacios[index];
+  const res = espacios[indiceSeleccionado()];
   const cont = document.getElementById('resultado');
   historial.push(res.texto);
+  cont.innerHTML = '';
 
-  let extra = '';
-  if(modo !== 'normal'){
-    extra = `<p><strong>Reto:</strong> ${retos[modo]}</p>`;
+  if(res.tipo === 'imagen' && res.img){
+    const img = document.createElement('img');
+    img.src = encodeURI(res.img); // nombres con espacios
+    img.alt = 'Figura: ' + res.texto;
+    img.onerror = ()=>{ img.remove(); }; // si falta la foto, queda el texto
+    cont.appendChild(img);
+    const h = document.createElement('h3');
+    h.textContent = res.texto;
+    cont.appendChild(h);
+  } else {
+    const h = document.createElement('h2');
+    h.textContent = res.texto;
+    cont.appendChild(h);
   }
 
-  if(res.tipo === 'imagen'){
-    cont.innerHTML = `<img src="${res.img}"><h3>${res.texto}</h3>${extra}`;
-  } else {
-    cont.innerHTML = `<h2>${res.texto}</h2>${extra}`;
+  if(modo !== 'normal' && retos[modo]){
+    const p = document.createElement('p');
+    const strong = document.createElement('strong');
+    strong.textContent = 'Reto: ';
+    p.appendChild(strong);
+    p.appendChild(document.createTextNode(retos[modo]));
+    cont.appendChild(p);
   }
 }
 
 btnGirar.addEventListener('click', girar);
+modoSelect.addEventListener('change', ()=>{ modo = modoSelect.value; });
 
-// Neblina Black Moon
+// Neblina Black Moon (detrás del contenido, antes lo oscurecía todo)
 const fog = document.createElement('div');
 fog.style.position='fixed';
-fog.style.top=0;
-fog.style.left=0;
-fog.style.width='100%';
-fog.style.height='100%';
+fog.style.inset='0';
+fog.style.zIndex='0';
 fog.style.pointerEvents='none';
-fog.style.background='radial-gradient(circle at 50% 50%, rgba(184,92,255,0.15), rgba(0,0,0,0.9))';
+fog.style.background='radial-gradient(circle at 50% 50%, rgba(184,92,255,0.15), rgba(0,0,0,0.55))';
 document.body.appendChild(fog);
 
 window.verHistorial = ()=>console.table(historial);
