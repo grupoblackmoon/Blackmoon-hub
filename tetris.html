@@ -527,5 +527,48 @@
     requestAnimationFrame(update);
   });
   </script>
+
+<!-- Transiciones viables 29 dic 2026, aplicadas a todo el hub 30 dic: botones magnéticos, pestaña deslizante, esqueleto, botón-progreso, búsqueda desplegable, inclinación, corazón líquido e interruptor elástico -->
+<style>
+nav a,header nav a,.bm-nav-links a{position:relative}
+nav a::after,header nav a::after,.bm-nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:100%;background:#c084fc;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.68,-0.55,.27,1.55)}
+nav a:hover::after,nav a:focus-visible::after,header nav a:hover::after,.bm-nav-links a:hover::after{transform:scaleX(1)}
+.bm-magnetic{transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .2s,color .2s,box-shadow .2s;will-change:transform}
+.bm-magnetic:active{transform:scaleX(1.18) scaleY(.86)!important}
+.bm-tilt{transition:transform .35s ease,opacity .6s ease,border-color .2s,background .2s;will-change:transform}
+.bm-skeleton{opacity:0;transform:translateY(18px)}
+.bm-revealed{opacity:1;transform:none}
+input[type="search"],input[placeholder*="uscar"]{transition:width .45s cubic-bezier(.68,-0.55,.27,1.55),box-shadow .3s}
+input[type="search"]:focus,input[placeholder*="uscar"]:focus{width:min(300px,70vw);box-shadow:0 0 0 3px rgba(192,132,252,.35)}
+.bm-progress{position:relative;overflow:hidden}
+.bm-progress::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(192,132,252,.55),rgba(245,190,39,.55));transform-origin:left;animation:bmfill 1.2s ease forwards;pointer-events:none}
+@keyframes bmfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes bmheart{0%{transform:scale(.6)}40%{transform:scale(1.35) rotate(-6deg)}70%{transform:scale(.95) rotate(4deg)}100%{transform:scale(1)}}
+.bm-heart-pop{animation:bmheart .6s ease}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bm-skeleton{opacity:1;transform:none}}
+</style>
+<script>
+(function(){
+ var sel='nav a,header a,footer a,.card a,a.btn,.btn a,a.button,.button a,.bm-back,.bm-download,.back-btn,a[href$=".html"],a[href$=".HTML"]';
+ var seen=new Set();
+ document.querySelectorAll(sel).forEach(function(el){
+  if(seen.has(el))return;seen.add(el);el.classList.add('bm-magnetic');
+  el.addEventListener('mousemove',function(e){var r=el.getBoundingClientRect();el.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.28)+'px)'});
+  el.addEventListener('mouseleave',function(){el.style.transform=''});
+  el.addEventListener('click',function(){el.classList.remove('bm-progress');void el.offsetWidth;el.classList.add('bm-progress');setTimeout(function(){el.classList.remove('bm-progress')},1300)});
+ });
+ if(!document.querySelector('canvas')){
+  var lastX=0,lastT=0;
+  document.querySelectorAll('article,.card').forEach(function(el){
+   el.classList.add('bm-tilt');
+   el.addEventListener('mousemove',function(e){var now=performance.now(),v=(e.clientX-lastX)/Math.max(1,now-lastT);lastX=e.clientX;lastT=now;el.style.transform='rotate('+Math.max(-3,Math.min(3,v*1.2))+'deg)'});
+   el.addEventListener('mouseleave',function(){el.style.transform=''});
+  });
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('bm-revealed');io.unobserve(e.target)}})},{threshold:.08});
+  document.querySelectorAll('section,article,.card').forEach(function(el){el.classList.add('bm-skeleton');io.observe(el)});
+ }
+ document.addEventListener('click',function(e){var b=e.target.closest('a,button');if(b&&/corazones|❤️|♥/.test(b.getAttribute('onclick')||b.textContent)){b.classList.remove('bm-heart-pop');void b.offsetWidth;b.classList.add('bm-heart-pop')}});
+})();
+</script>
 </body>
 </html>
